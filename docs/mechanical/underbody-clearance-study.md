@@ -566,3 +566,11 @@ Le générateur cad/vehicle/tools/build_elantra_underbody_inspection_target_regi
 L'audit du registre révèle trois clés de preuve d'identité non résolues dans le bloc de sources du rapport, trois cibles sans photo référencée (center_exhaust_pipe_rear, rear_muffler, rear_torsion_beam) et trois cibles sans candidat de pièce OEM (front_steering_rack, front_stabilizer_bar, front_engine_sump_guard). Trois fichiers photo distincts sont suivis dans Git mais non matérialisés dans le sparse-checkout de cette copie. Les états de fitment fournis par le rapport sont conservés tels quels, sans promotion en preuve de géométrie.
 
 Aucune mesure et aucun composant installé ne sont confirmés par cet index. VEH-02 reste PARTIAL, VEH-001/VEH-002 restent MISSING et VEH-04/ROB-02/MOB-01 restent BLOCKED. Voir docs/mechanical/elantra-se-2025-underbody-inspection-target-register-v1.md pour la procédure d'utilisation et les limites.
+
+## 24. Complément — résolution des références documentaires de l'index (1 janvier 2027)
+
+L'audit de provenance docs/project/research/elantra-underbody-source-reference-resolution-v1.md localise les trois clés précédemment absentes du dictionnaire de sources du rapport : le manuel CN7 « Engine Room Under Cover », la fiche de catalogue de caches gauche/droit filtrée sur Elantra SE 2025 2.0L et le chapitre CN7 « Rear torsion beam axle ». Le générateur du registre de cibles associe désormais ces documents avec l'état REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED, une description de portée et des limites.
+
+Le catalogue des caches liste 84217-AA000 à gauche et 84227-AA000 à droite, mais les décrit « Korea built, without N » ; l'usine/VIN de l'exemplaire de référence n'est pas confirmé. 55101-AAHY0 reste un candidat de catalogue pour l'Elantra à essieu torsion, non une preuve du build exact. Le miroir de service CN7 aide à nommer les familles et les procédures, sans fournir de géométrie cotée.
+
+Bilan automatisé : zéro clé d'identité sans référence localisée, trois clés à applicabilité limitée. Cela ne résout aucune observation physique : les trois cibles sans photo référencée et les trois sans candidat OEM demeurent telles quelles. VEH-02 reste PARTIAL ; VEH-001/002 restent MISSING ; VEH-04/ROB-02/MOB-01 restent BLOCKED.

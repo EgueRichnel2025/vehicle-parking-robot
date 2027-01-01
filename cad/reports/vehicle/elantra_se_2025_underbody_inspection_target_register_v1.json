@@ -12,9 +12,18 @@
   "clearance_authority": false,
   "vehicle_contact_or_support_authority": false,
   "loaded_lift_or_operation_authority": false,
+  "photo_rights_policy": {
+    "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+    "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+    "public_redistribution": "NOT_CLEARED",
+    "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+    "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+  },
   "summary": {
-    "unresolved_identity_source_key_count": 3,
-    "unresolved_identity_source_keys": [
+    "unresolved_identity_source_key_count": 0,
+    "unresolved_identity_source_keys": [],
+    "scope_limited_identity_source_key_count": 3,
+    "scope_limited_identity_source_keys": [
       "engine_room_under_cover_service_reference",
       "exact_se_parts_catalog",
       "rear_torsion_beam_service_reference"
@@ -24,6 +33,7 @@
       "rear_muffler",
       "rear_torsion_beam"
     ],
+    "photo_refs_without_catalog_entry": [],
     "targets_without_oem_part_candidate": [
       "front_steering_rack",
       "front_stabilizer_bar",
@@ -38,8 +48,10 @@
   "interpretation": [
     "Component presence, exact variant and installed positions are not established by this register.",
     "Part-number candidates retain the fitment status and URL recorded in the source report; they are not silently promoted to exact-build identity.",
+    "A located secondary source resolves a missing source key only at the document-reference level; applicability and geometry authority remain unresolved.",
     "Source report geometry is excluded. All 25 targets require physical/OEM evidence before any clearance claim.",
-    "A missing photo in a sparse working tree is not evidence that the asset is absent from the repository."
+    "A missing photo in a sparse working tree is not evidence that the asset is absent from the repository.",
+    "Photo references are qualitative only (metric_use=false) and are not cleared for public redistribution; see the linked third-party rights audit."
   ],
   "targets": [
     {
@@ -57,13 +69,17 @@
         {
           "source_key": "front_suspension_topology",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
           "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
           "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
-          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "62405-AA100",
@@ -77,12 +93,42 @@
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "Hyundai CN7 Avante / Elantra (trim/year not individually confirmed)",
+          "zone": "front underside",
+          "source_url": "https://repair.cardoc.co.kr/shops/017e70bd-d3c4-7000-8000-000000000983/showcases/018ff5b7-76cf-7001-8000-000000011df9",
+          "direct_image_url": "https://image.cardoc.co.kr/v1/images/018ff5b5-5368-707e-8000-0000007eac8f",
+          "source_evidence_note": "repair-shop photo; front underside visible",
+          "permitted_qualitative_use": "qualitative cross-check of front subframe, arms and engine/transaxle region",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         },
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2025 Hyundai Elantra SEL Sport",
+          "zone": "front underbody through partial central tunnel",
+          "source_url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+          "direct_image_url": "https://vis.iaai.com/resizer?height=1200&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=1600",
+          "source_evidence_note": "real auction inspection photograph; correct model year, different trim (SEL Sport, not SE)",
+          "permitted_qualitative_use": "qualitative reference for front cover, engine/transaxle, front exhaust and heat shield",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -110,21 +156,28 @@
         {
           "source_key": "front_suspension_topology",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
           "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
           "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
-          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         },
         {
           "source_key": "front_subframe_service_procedure",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_sub_frame-3482.html",
           "image_url": "https://www.helantra7.com/images/sub_frame-3482/3259/scnss10019d.webp",
           "supports": "Shows the front underside and subframe removal context; also distinguishes heat protector, steering gear and stabilizer bar.",
-          "limitations": "Photographs are not dimensioned and are for the CN7 service family."
+          "limitations": "Photographs are not dimensioned and are for the CN7 service family.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "62405-AA100",
@@ -138,12 +191,42 @@
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "Hyundai CN7 Avante / Elantra (trim/year not individually confirmed)",
+          "zone": "front underside",
+          "source_url": "https://repair.cardoc.co.kr/shops/017e70bd-d3c4-7000-8000-000000000983/showcases/018ff5b7-76cf-7001-8000-000000011df9",
+          "direct_image_url": "https://image.cardoc.co.kr/v1/images/018ff5b5-5368-707e-8000-0000007eac8f",
+          "source_evidence_note": "repair-shop photo; front underside visible",
+          "permitted_qualitative_use": "qualitative cross-check of front subframe, arms and engine/transaxle region",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         },
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2025 Hyundai Elantra SEL Sport",
+          "zone": "front underbody through partial central tunnel",
+          "source_url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+          "direct_image_url": "https://vis.iaai.com/resizer?height=1200&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=1600",
+          "source_evidence_note": "real auction inspection photograph; correct model year, different trim (SEL Sport, not SE)",
+          "permitted_qualitative_use": "qualitative reference for front cover, engine/transaxle, front exhaust and heat shield",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -171,13 +254,17 @@
         {
           "source_key": "front_suspension_topology",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
           "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
           "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
-          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "62405-AA100",
@@ -191,7 +278,22 @@
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "Hyundai CN7 Avante / Elantra (trim/year not individually confirmed)",
+          "zone": "front underside",
+          "source_url": "https://repair.cardoc.co.kr/shops/017e70bd-d3c4-7000-8000-000000000983/showcases/018ff5b7-76cf-7001-8000-000000011df9",
+          "direct_image_url": "https://image.cardoc.co.kr/v1/images/018ff5b5-5368-707e-8000-0000007eac8f",
+          "source_evidence_note": "repair-shop photo; front underside visible",
+          "permitted_qualitative_use": "qualitative cross-check of front subframe, arms and engine/transaxle region",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -219,13 +321,17 @@
         {
           "source_key": "front_suspension_topology",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
           "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
           "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
-          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "62405-AA100",
@@ -239,7 +345,22 @@
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "Hyundai CN7 Avante / Elantra (trim/year not individually confirmed)",
+          "zone": "front underside",
+          "source_url": "https://repair.cardoc.co.kr/shops/017e70bd-d3c4-7000-8000-000000000983/showcases/018ff5b7-76cf-7001-8000-000000011df9",
+          "direct_image_url": "https://image.cardoc.co.kr/v1/images/018ff5b5-5368-707e-8000-0000007eac8f",
+          "source_evidence_note": "repair-shop photo; front underside visible",
+          "permitted_qualitative_use": "qualitative cross-check of front subframe, arms and engine/transaxle region",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -267,13 +388,17 @@
         {
           "source_key": "front_subframe_service_procedure",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_sub_frame-3482.html",
           "image_url": "https://www.helantra7.com/images/sub_frame-3482/3259/scnss10019d.webp",
           "supports": "Shows the front underside and subframe removal context; also distinguishes heat protector, steering gear and stabilizer bar.",
-          "limitations": "Photographs are not dimensioned and are for the CN7 service family."
+          "limitations": "Photographs are not dimensioned and are for the CN7 service family.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "62405-AA100",
@@ -287,7 +412,22 @@
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "Hyundai CN7 Avante / Elantra (trim/year not individually confirmed)",
+          "zone": "front underside",
+          "source_url": "https://repair.cardoc.co.kr/shops/017e70bd-d3c4-7000-8000-000000000983/showcases/018ff5b7-76cf-7001-8000-000000011df9",
+          "direct_image_url": "https://image.cardoc.co.kr/v1/images/018ff5b5-5368-707e-8000-0000007eac8f",
+          "source_evidence_note": "repair-shop photo; front underside visible",
+          "permitted_qualitative_use": "qualitative cross-check of front subframe, arms and engine/transaxle region",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -315,27 +455,49 @@
         {
           "source_key": "front_suspension_topology",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
           "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
           "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
-          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         },
         {
           "source_key": "front_subframe_service_procedure",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_sub_frame-3482.html",
           "image_url": "https://www.helantra7.com/images/sub_frame-3482/3259/scnss10019d.webp",
           "supports": "Shows the front underside and subframe removal context; also distinguishes heat protector, steering gear and stabilizer bar.",
-          "limitations": "Photographs are not dimensioned and are for the CN7 service family."
+          "limitations": "Photographs are not dimensioned and are for the CN7 service family.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "Hyundai CN7 Avante / Elantra (trim/year not individually confirmed)",
+          "zone": "front underside",
+          "source_url": "https://repair.cardoc.co.kr/shops/017e70bd-d3c4-7000-8000-000000000983/showcases/018ff5b7-76cf-7001-8000-000000011df9",
+          "direct_image_url": "https://image.cardoc.co.kr/v1/images/018ff5b5-5368-707e-8000-0000007eac8f",
+          "source_evidence_note": "repair-shop photo; front underside visible",
+          "permitted_qualitative_use": "qualitative cross-check of front subframe, arms and engine/transaxle region",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -362,19 +524,38 @@
         {
           "source_key": "front_suspension_topology",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
           "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
           "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
-          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "Hyundai CN7 Avante / Elantra (trim/year not individually confirmed)",
+          "zone": "front underside",
+          "source_url": "https://repair.cardoc.co.kr/shops/017e70bd-d3c4-7000-8000-000000000983/showcases/018ff5b7-76cf-7001-8000-000000011df9",
+          "direct_image_url": "https://image.cardoc.co.kr/v1/images/018ff5b5-5368-707e-8000-0000007eac8f",
+          "source_evidence_note": "repair-shop photo; front underside visible",
+          "permitted_qualitative_use": "qualitative cross-check of front subframe, arms and engine/transaxle region",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -401,13 +582,17 @@
         {
           "source_key": "front_suspension_topology",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
           "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
           "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
-          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "54500-AA100",
@@ -421,7 +606,22 @@
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "Hyundai CN7 Avante / Elantra (trim/year not individually confirmed)",
+          "zone": "front underside",
+          "source_url": "https://repair.cardoc.co.kr/shops/017e70bd-d3c4-7000-8000-000000000983/showcases/018ff5b7-76cf-7001-8000-000000011df9",
+          "direct_image_url": "https://image.cardoc.co.kr/v1/images/018ff5b5-5368-707e-8000-0000007eac8f",
+          "source_evidence_note": "repair-shop photo; front underside visible",
+          "permitted_qualitative_use": "qualitative cross-check of front subframe, arms and engine/transaxle region",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -448,13 +648,17 @@
         {
           "source_key": "front_suspension_topology",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
           "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
           "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
-          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "54500-AA100",
@@ -468,7 +672,22 @@
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "Hyundai CN7 Avante / Elantra (trim/year not individually confirmed)",
+          "zone": "front underside",
+          "source_url": "https://repair.cardoc.co.kr/shops/017e70bd-d3c4-7000-8000-000000000983/showcases/018ff5b7-76cf-7001-8000-000000011df9",
+          "direct_image_url": "https://image.cardoc.co.kr/v1/images/018ff5b5-5368-707e-8000-0000007eac8f",
+          "source_evidence_note": "repair-shop photo; front underside visible",
+          "permitted_qualitative_use": "qualitative cross-check of front subframe, arms and engine/transaxle region",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -495,13 +714,17 @@
         {
           "source_key": "front_suspension_topology",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
           "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
           "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
-          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "54501-AA100",
@@ -515,7 +738,22 @@
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "Hyundai CN7 Avante / Elantra (trim/year not individually confirmed)",
+          "zone": "front underside",
+          "source_url": "https://repair.cardoc.co.kr/shops/017e70bd-d3c4-7000-8000-000000000983/showcases/018ff5b7-76cf-7001-8000-000000011df9",
+          "direct_image_url": "https://image.cardoc.co.kr/v1/images/018ff5b5-5368-707e-8000-0000007eac8f",
+          "source_evidence_note": "repair-shop photo; front underside visible",
+          "permitted_qualitative_use": "qualitative cross-check of front subframe, arms and engine/transaxle region",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -542,13 +780,17 @@
         {
           "source_key": "front_suspension_topology",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
           "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
           "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
-          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "54501-AA100",
@@ -562,7 +804,22 @@
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "Hyundai CN7 Avante / Elantra (trim/year not individually confirmed)",
+          "zone": "front underside",
+          "source_url": "https://repair.cardoc.co.kr/shops/017e70bd-d3c4-7000-8000-000000000983/showcases/018ff5b7-76cf-7001-8000-000000011df9",
+          "direct_image_url": "https://image.cardoc.co.kr/v1/images/018ff5b5-5368-707e-8000-0000007eac8f",
+          "source_evidence_note": "repair-shop photo; front underside visible",
+          "permitted_qualitative_use": "qualitative cross-check of front subframe, arms and engine/transaxle region",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -588,20 +845,33 @@
       "identity_source_references": [
         {
           "source_key": "exact_se_parts_catalog",
-          "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
-          "url": null,
-          "supports": null,
-          "limitations": "The source report references this key but does not define its source record."
+          "resolution_status": "REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED",
+          "source_type": "secondary_hyundai_parts_catalog",
+          "url": "https://www.hyundaioempartsdirect.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/body--floor?assembly=5",
+          "supports": "The page is filtered to 2025 Hyundai Elantra SE 2.0L L4 Gas and lists left/right under-cover candidates 84217-AA000 and 84227-AA000.",
+          "limitations": "The same catalog explicitly qualifies both candidates as Korea built, without N. The candidate vehicle's assembly plant and exact VIN/build are not confirmed, so these references remain conditional and must not be promoted to installed part identity. The catalog provides no installed geometry or dimensions.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE",
+          "vehicle_scope": "2025 Elantra SE 2.0L L4 Gas filtered catalog entry; Korea-built restriction remains.",
+          "candidate_part_numbers": [
+            "84217-AA000",
+            "84227-AA000"
+          ]
         },
         {
           "source_key": "engine_room_under_cover_service_reference",
-          "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
-          "url": null,
-          "supports": null,
-          "limitations": "The source report references this key but does not define its source record."
+          "resolution_status": "REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED",
+          "source_type": "third_party_service_manual_mirror",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_engine_room_under_cover-3284.html",
+          "supports": "The CN7 2021-2026 service-manual mirror contains an Engine Room Under Cover chapter and a removal/installation procedure naming the front under-cover component.",
+          "limitations": "Third-party mirror, not an authenticated Hyundai TechInfo copy. It establishes the component family and service chapter only; it does not supply installed coordinates, panel contours, dimensions, or exact-build fitment evidence.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE",
+          "vehicle_scope": "Hyundai Elantra CN7 service-family mirror, model years 2021-2026; not VIN-specific."
         }
       ],
-      "unresolved_identity_source_keys": [
+      "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [
         "exact_se_parts_catalog",
         "engine_room_under_cover_service_reference"
       ],
@@ -618,7 +888,22 @@
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2025 Hyundai Elantra SEL Sport",
+          "zone": "front underbody through partial central tunnel",
+          "source_url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+          "direct_image_url": "https://vis.iaai.com/resizer?height=1200&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=1600",
+          "source_evidence_note": "real auction inspection photograph; correct model year, different trim (SEL Sport, not SE)",
+          "permitted_qualitative_use": "qualitative reference for front cover, engine/transaxle, front exhaust and heat shield",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -644,20 +929,33 @@
       "identity_source_references": [
         {
           "source_key": "exact_se_parts_catalog",
-          "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
-          "url": null,
-          "supports": null,
-          "limitations": "The source report references this key but does not define its source record."
+          "resolution_status": "REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED",
+          "source_type": "secondary_hyundai_parts_catalog",
+          "url": "https://www.hyundaioempartsdirect.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/body--floor?assembly=5",
+          "supports": "The page is filtered to 2025 Hyundai Elantra SE 2.0L L4 Gas and lists left/right under-cover candidates 84217-AA000 and 84227-AA000.",
+          "limitations": "The same catalog explicitly qualifies both candidates as Korea built, without N. The candidate vehicle's assembly plant and exact VIN/build are not confirmed, so these references remain conditional and must not be promoted to installed part identity. The catalog provides no installed geometry or dimensions.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE",
+          "vehicle_scope": "2025 Elantra SE 2.0L L4 Gas filtered catalog entry; Korea-built restriction remains.",
+          "candidate_part_numbers": [
+            "84217-AA000",
+            "84227-AA000"
+          ]
         },
         {
           "source_key": "engine_room_under_cover_service_reference",
-          "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
-          "url": null,
-          "supports": null,
-          "limitations": "The source report references this key but does not define its source record."
+          "resolution_status": "REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED",
+          "source_type": "third_party_service_manual_mirror",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_engine_room_under_cover-3284.html",
+          "supports": "The CN7 2021-2026 service-manual mirror contains an Engine Room Under Cover chapter and a removal/installation procedure naming the front under-cover component.",
+          "limitations": "Third-party mirror, not an authenticated Hyundai TechInfo copy. It establishes the component family and service chapter only; it does not supply installed coordinates, panel contours, dimensions, or exact-build fitment evidence.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE",
+          "vehicle_scope": "Hyundai Elantra CN7 service-family mirror, model years 2021-2026; not VIN-specific."
         }
       ],
-      "unresolved_identity_source_keys": [
+      "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [
         "exact_se_parts_catalog",
         "engine_room_under_cover_service_reference"
       ],
@@ -674,7 +972,22 @@
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2025 Hyundai Elantra SEL Sport",
+          "zone": "front underbody through partial central tunnel",
+          "source_url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+          "direct_image_url": "https://vis.iaai.com/resizer?height=1200&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=1600",
+          "source_evidence_note": "real auction inspection photograph; correct model year, different trim (SEL Sport, not SE)",
+          "permitted_qualitative_use": "qualitative reference for front cover, engine/transaxle, front exhaust and heat shield",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -700,13 +1013,18 @@
       "identity_source_references": [
         {
           "source_key": "engine_room_under_cover_service_reference",
-          "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
-          "url": null,
-          "supports": null,
-          "limitations": "The source report references this key but does not define its source record."
+          "resolution_status": "REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED",
+          "source_type": "third_party_service_manual_mirror",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_engine_room_under_cover-3284.html",
+          "supports": "The CN7 2021-2026 service-manual mirror contains an Engine Room Under Cover chapter and a removal/installation procedure naming the front under-cover component.",
+          "limitations": "Third-party mirror, not an authenticated Hyundai TechInfo copy. It establishes the component family and service chapter only; it does not supply installed coordinates, panel contours, dimensions, or exact-build fitment evidence.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE",
+          "vehicle_scope": "Hyundai Elantra CN7 service-family mirror, model years 2021-2026; not VIN-specific."
         }
       ],
-      "unresolved_identity_source_keys": [
+      "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [
         "engine_room_under_cover_service_reference"
       ],
       "oem_part_candidates": [],
@@ -714,12 +1032,42 @@
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2025 Hyundai Elantra SEL Sport",
+          "zone": "front underbody through partial central tunnel",
+          "source_url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+          "direct_image_url": "https://vis.iaai.com/resizer?height=1200&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=1600",
+          "source_evidence_note": "real auction inspection photograph; correct model year, different trim (SEL Sport, not SE)",
+          "permitted_qualitative_use": "qualitative reference for front cover, engine/transaxle, front exhaust and heat shield",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         },
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "Hyundai CN7 Avante / Elantra (trim/year not individually confirmed)",
+          "zone": "front underside",
+          "source_url": "https://repair.cardoc.co.kr/shops/017e70bd-d3c4-7000-8000-000000000983/showcases/018ff5b7-76cf-7001-8000-000000011df9",
+          "direct_image_url": "https://image.cardoc.co.kr/v1/images/018ff5b5-5368-707e-8000-0000007eac8f",
+          "source_evidence_note": "repair-shop photo; front underside visible",
+          "permitted_qualitative_use": "qualitative cross-check of front subframe, arms and engine/transaxle region",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -746,13 +1094,17 @@
         {
           "source_key": "exhaust_components",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
           "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
           "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
-          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "28610-AA400",
@@ -766,7 +1118,22 @@
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2025 Hyundai Elantra SEL Sport",
+          "zone": "front underbody through partial central tunnel",
+          "source_url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+          "direct_image_url": "https://vis.iaai.com/resizer?height=1200&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=1600",
+          "source_evidence_note": "real auction inspection photograph; correct model year, different trim (SEL Sport, not SE)",
+          "permitted_qualitative_use": "qualitative reference for front cover, engine/transaxle, front exhaust and heat shield",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -793,13 +1160,17 @@
         {
           "source_key": "exhaust_components",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
           "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
           "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
-          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "28600-AA600",
@@ -820,7 +1191,22 @@
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2025 Hyundai Elantra SEL Sport",
+          "zone": "front underbody through partial central tunnel",
+          "source_url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+          "direct_image_url": "https://vis.iaai.com/resizer?height=1200&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=1600",
+          "source_evidence_note": "real auction inspection photograph; correct model year, different trim (SEL Sport, not SE)",
+          "permitted_qualitative_use": "qualitative reference for front cover, engine/transaxle, front exhaust and heat shield",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -847,13 +1233,17 @@
         {
           "source_key": "exhaust_components",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
           "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
           "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
-          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "28610-AA400",
@@ -867,7 +1257,22 @@
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2025 Hyundai Elantra SEL Sport",
+          "zone": "front underbody through partial central tunnel",
+          "source_url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+          "direct_image_url": "https://vis.iaai.com/resizer?height=1200&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=1600",
+          "source_evidence_note": "real auction inspection photograph; correct model year, different trim (SEL Sport, not SE)",
+          "permitted_qualitative_use": "qualitative reference for front cover, engine/transaxle, front exhaust and heat shield",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -894,13 +1299,17 @@
         {
           "source_key": "exhaust_components",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
           "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
           "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
-          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "28610-AA400",
@@ -928,7 +1337,22 @@
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2025 Hyundai Elantra SEL Sport",
+          "zone": "front underbody through partial central tunnel",
+          "source_url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+          "direct_image_url": "https://vis.iaai.com/resizer?height=1200&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=1600",
+          "source_evidence_note": "real auction inspection photograph; correct model year, different trim (SEL Sport, not SE)",
+          "permitted_qualitative_use": "qualitative reference for front cover, engine/transaxle, front exhaust and heat shield",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -955,13 +1379,17 @@
         {
           "source_key": "exhaust_components",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
           "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
           "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
-          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "28600-AA600",
@@ -982,7 +1410,22 @@
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2025 Hyundai Elantra SEL Sport",
+          "zone": "front underbody through partial central tunnel",
+          "source_url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+          "direct_image_url": "https://vis.iaai.com/resizer?height=1200&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=1600",
+          "source_evidence_note": "real auction inspection photograph; correct model year, different trim (SEL Sport, not SE)",
+          "permitted_qualitative_use": "qualitative reference for front cover, engine/transaxle, front exhaust and heat shield",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -1009,13 +1452,17 @@
         {
           "source_key": "exhaust_components",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
           "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
           "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
-          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "28600-AA600",
@@ -1057,13 +1504,17 @@
         {
           "source_key": "exhaust_components",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
           "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
           "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
-          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "28710-AA600",
@@ -1098,13 +1549,17 @@
         {
           "source_key": "front_subframe_service_procedure",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_sub_frame-3482.html",
           "image_url": "https://www.helantra7.com/images/sub_frame-3482/3259/scnss10019d.webp",
           "supports": "Shows the front underside and subframe removal context; also distinguishes heat protector, steering gear and stabilizer bar.",
-          "limitations": "Photographs are not dimensioned and are for the CN7 service family."
+          "limitations": "Photographs are not dimensioned and are for the CN7 service family.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "28788-BY000",
@@ -1118,7 +1573,22 @@
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2025 Hyundai Elantra SEL Sport",
+          "zone": "front underbody through partial central tunnel",
+          "source_url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+          "direct_image_url": "https://vis.iaai.com/resizer?height=1200&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=1600",
+          "source_evidence_note": "real auction inspection photograph; correct model year, different trim (SEL Sport, not SE)",
+          "permitted_qualitative_use": "qualitative reference for front cover, engine/transaxle, front exhaust and heat shield",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -1145,13 +1615,17 @@
         {
           "source_key": "exhaust_components",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
           "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
           "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
-          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "28793-AA000",
@@ -1165,12 +1639,42 @@
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2025 Hyundai Elantra SEL Sport",
+          "zone": "front underbody through partial central tunnel",
+          "source_url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+          "direct_image_url": "https://vis.iaai.com/resizer?height=1200&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=1600",
+          "source_evidence_note": "real auction inspection photograph; correct model year, different trim (SEL Sport, not SE)",
+          "permitted_qualitative_use": "qualitative reference for front cover, engine/transaxle, front exhaust and heat shield",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         },
         {
           "repo_path": "assets/references/underbody_photos/2021_elantra_sel_rear_underbody_fuel_tank_nhtsa.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2021 Hyundai Elantra SEL",
+          "zone": "rear/central fuel tank and heat shield region",
+          "source_url": "https://static.nhtsa.gov/odi/ctr/9999/TRTR-647378-2021-001.pdf#page=29",
+          "direct_image_url": "rendered crop of PDF page 29, Figure 21 (pre-test underbody view)",
+          "source_evidence_note": "official NHTSA fuel-system integrity report; 2021 model year and SEL trim",
+          "permitted_qualitative_use": "qualitative reference for fuel tank, retaining straps and rear/central heat shielding",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -1197,13 +1701,17 @@
         {
           "source_key": "exhaust_components",
           "resolution_status": "SOURCE_RECORD_PRESENT",
+          "source_type": "source_report_record",
           "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
           "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
           "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
-          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
         }
       ],
       "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [],
       "oem_part_candidates": [
         {
           "part_number": "28795-AA000",
@@ -1217,7 +1725,22 @@
         {
           "repo_path": "assets/references/underbody_photos/2021_elantra_sel_rear_underbody_fuel_tank_nhtsa.jpg",
           "repository_tracking": "TRACKED",
-          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE",
+          "catalog_status": "CATALOG_ENTRY_PRESENT",
+          "vehicle_scope": "2021 Hyundai Elantra SEL",
+          "zone": "rear/central fuel tank and heat shield region",
+          "source_url": "https://static.nhtsa.gov/odi/ctr/9999/TRTR-647378-2021-001.pdf#page=29",
+          "direct_image_url": "rendered crop of PDF page 29, Figure 21 (pre-test underbody view)",
+          "source_evidence_note": "official NHTSA fuel-system integrity report; 2021 model year and SEL trim",
+          "permitted_qualitative_use": "qualitative reference for fuel tank, retaining straps and rear/central heat shielding",
+          "metric_use": false,
+          "rights": {
+            "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+            "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+            "public_redistribution": "NOT_CLEARED",
+            "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+            "note": "The project documentation license does not license these third-party photographs. The source/rights audit records no general permission to redistribute originals or derivatives."
+          }
         }
       ],
       "inspection_questions": [
@@ -1243,13 +1766,22 @@
       "identity_source_references": [
         {
           "source_key": "rear_torsion_beam_service_reference",
-          "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
-          "url": null,
-          "supports": null,
-          "limitations": "The source report references this key but does not define its source record."
+          "resolution_status": "REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED",
+          "source_type": "third_party_service_manual_mirror_with_secondary_parts_cross_reference",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_rear_torsion_beam_axle-3487.html",
+          "supports": "The CN7 2021-2026 rear torsion beam axle chapter identifies the torsion beam axle and chassis bracket and describes service removal/replacement context. A separate parts-catalog candidate cross-reference is 55101-AAHY0.",
+          "limitations": "The service-manual mirror is not an authenticated Hyundai TechInfo copy and does not provide installed coordinates, section dimensions, envelope or structural capacity. The 55101-AAHY0 parts-catalog candidate is listed for Elantra torsion-axle applications from 2023-08-07 / 2024-2026, without multi-link rear suspension; exact VIN/build applicability still requires confirmation.",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE",
+          "vehicle_scope": "CN7 2021-2026 service-family mirror; separate 55101-AAHY0 candidate has conditional torsion-axle application.",
+          "part_catalog_url": "https://www.hyundaipartsdeal.com/genuine/hyundai-torsion-axle-complete~55101-aahy0.html",
+          "candidate_part_numbers": [
+            "55101-AAHY0"
+          ]
         }
       ],
-      "unresolved_identity_source_keys": [
+      "unresolved_identity_source_keys": [],
+      "scope_limited_identity_source_keys": [
         "rear_torsion_beam_service_reference"
       ],
       "oem_part_candidates": [
