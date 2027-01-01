@@ -1,0 +1,5400 @@
+{
+  "actor_count": 48,
+  "all_compiled_world_bounds_match_vtk_within_0_1mm": true,
+  "all_geometries_visual_only": true,
+  "all_meshes_nonempty": true,
+  "all_non_surface_actors_explicitly_cataloged": true,
+  "all_object_names_unique": true,
+  "all_scene_paths_preserved": true,
+  "all_source_node_paths_preserved": true,
+  "catalog": {
+    "actor_count": 48,
+    "all_actors_have_geometry": true,
+    "hierarchy_mapping_complete": true,
+    "mapped_actor_count": 48,
+    "named_actor_count": 48,
+    "source_material_assignment_count": 48,
+    "source_mesh_actor_count": 48,
+    "source_primitive_count": 48,
+    "textured_actor_count": 0,
+    "total_points": 3200,
+    "total_triangles": 2752,
+    "unique_parent_paths": 48,
+    "unique_scene_paths": 48
+  },
+  "catalog_only_actor_count": 0,
+  "catalog_only_primitive_modes": [],
+  "catalog_only_records": [],
+  "compiled_actor_count": 48,
+  "compiled_fixed_body_count": 48,
+  "compiled_geom_count": 48,
+  "compiled_mesh_count": 48,
+  "limitations": [
+    "Each triangle-surface actor becomes one independent fixed MuJoCo body, mesh asset and visual geom; source lines/points remain explicitly catalogued but are not inflated into invented solids. Original parent-child transforms are baked into world-space meshes, not live joints or an editable kinematic hierarchy.",
+    "The glTF node path, node/mesh/material references, display RGBA and source actor transform are retained as metadata. Geometry is converted from glTF +Y-up/+Z-forward to project +X-forward/+Y-left/+Z-up for MuJoCo; PBR roughness/metallic, texture sampling, animation, skins and cameras are not recreated in MJCF.",
+    "Source material baseColorFactor is used only when one material is unambiguous; otherwise the VTK imported display RGBA is used.",
+    "Each display mesh uses MuJoCo mesh inertia=\"shell\" only so thin/non-watertight visual surfaces can be compiled; this is not a physical mass/inertia model. inertiafromgeom=false and fixed bodies prevent dynamic inertial properties from being inferred. All geoms have contype=0 and conaffinity=0, with no collision meshes, contacts, dynamics, loads, stress checks or physical validation.",
+    "VTK actor transforms and the explicit source-frame policy are baked into temporary STL derivatives; original glTF/GLB files are read-only."
+  ],
+  "maximum_world_bounds_delta_m": 3.7252906315288215e-09,
+  "mujoco_coordinate_frame": "project: +X forward, +Y left, +Z up",
+  "mujoco_version": "4.1.0",
+  "object_records": [
+    {
+      "actor_id": 0,
+      "body_name": "object_0000_mesh47",
+      "bounds_project_frame_m": [
+        0.02500000037252903,
+        0.11500000208616257,
+        0.0949999988079071,
+        0.14499999582767487,
+        0.07199999690055847,
+        0.0860000029206276
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 1,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 0,
+      "compiled_geom_pos": [
+        0.07000000122934578,
+        0.11999999731779099,
+        0.07899999991059302
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.9599999785423279,
+        0.6899999976158142,
+        0.11999999731779099,
+        1.0
+      ],
+      "compiled_mesh_id": 0,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.024999999441206233,
+        0.11500000301748534,
+        0.09499999880790691,
+        0.14499999582767506,
+        0.07199999690055825,
+        0.08600000292062779
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 9.313227966600834e-10,
+      "geom_name": "geom_0000_mesh47",
+      "mesh_name": "mesh_0000_mesh47",
+      "parent_node_name": "mesh47",
+      "point_count": 24,
+      "rgba": [
+        0.96,
+        0.69,
+        0.12,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh47",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh47/mesh47",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.96,
+            0.69,
+            0.12,
+            1.0
+          ],
+          "material_index": 47,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 47,
+      "source_mesh_name": "mesh47",
+      "source_node_index": 47,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh47",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0000.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 1,
+      "body_name": "object_0001_mesh46",
+      "bounds_project_frame_m": [
+        0.08299999684095383,
+        0.19499999284744263,
+        0.10750000178813934,
+        0.13249999284744263,
+        0.0689999982714653,
+        0.0729999989271164
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 2,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 1,
+      "compiled_geom_pos": [
+        0.1389999948441982,
+        0.11999999731779099,
+        0.07099999859929085
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 1,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.08299999684095358,
+        0.19499999284744282,
+        0.10750000178813925,
+        0.13249999284744274,
+        0.06899999827146507,
+        0.07299999892711663
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 2.498001805406602e-16,
+      "geom_name": "geom_0001_mesh46",
+      "mesh_name": "mesh_0001_mesh46",
+      "parent_node_name": "mesh46",
+      "point_count": 24,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh46",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh46/mesh46",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 46,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 46,
+      "source_mesh_name": "mesh46",
+      "source_node_index": 46,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh46",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0001.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 2,
+      "body_name": "object_0002_mesh45",
+      "bounds_project_frame_m": [
+        0.07000000029802322,
+        0.20800000429153442,
+        0.0989999994635582,
+        0.14100000262260437,
+        0.05999999865889549,
+        0.07000000029802322
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 3,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 2,
+      "compiled_geom_pos": [
+        0.13900000229477882,
+        0.1200000010430813,
+        0.06499999947845936
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.9100000262260437,
+        0.3400000035762787,
+        0.07999999821186066,
+        1.0
+      ],
+      "compiled_mesh_id": 2,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.06999999657273263,
+        0.208000008016825,
+        0.09899999946355804,
+        0.14100000262260454,
+        0.059999998658895194,
+        0.07000000029802352
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 3.725290589895458e-09,
+      "geom_name": "geom_0002_mesh45",
+      "mesh_name": "mesh_0002_mesh45",
+      "parent_node_name": "mesh45",
+      "point_count": 24,
+      "rgba": [
+        0.91,
+        0.34,
+        0.08,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh45",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh45/mesh45",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.91,
+            0.34,
+            0.08,
+            1.0
+          ],
+          "material_index": 45,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 45,
+      "source_mesh_name": "mesh45",
+      "source_node_index": 45,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh45",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0002.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 3,
+      "body_name": "object_0003_mesh44",
+      "bounds_project_frame_m": [
+        0.19099999964237213,
+        0.22499999403953552,
+        0.10300000011920929,
+        0.13699999451637268,
+        0.0560000017285347,
+        0.06800000369548798
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 4,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 3,
+      "compiled_geom_pos": [
+        0.20800000013851758,
+        0.12000000188924054,
+        0.06200000271201131
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 3,
+      "compiled_vertex_count": 64,
+      "compiled_world_bounds_m": [
+        0.1909999992146455,
+        0.22499999361180906,
+        0.1030000009653684,
+        0.13699999536253207,
+        0.05600000172853458,
+        0.06800000369548805
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 8.461593925535027e-10,
+      "geom_name": "geom_0003_mesh44",
+      "mesh_name": "mesh_0003_mesh44",
+      "parent_node_name": "mesh44",
+      "point_count": 128,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh44",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh44/mesh44",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 44,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 44,
+      "source_mesh_name": "mesh44",
+      "source_node_index": 44,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh44",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0003.stl",
+      "triangle_count": 124
+    },
+    {
+      "actor_id": 4,
+      "body_name": "object_0004_mesh43",
+      "bounds_project_frame_m": [
+        0.17800000309944153,
+        0.23800000548362732,
+        0.0949999988079071,
+        0.14499999582767487,
+        0.052000001072883606,
+        0.05999999865889549
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 5,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 4,
+      "compiled_geom_pos": [
+        0.20800000429153442,
+        0.11999999731779099,
+        0.05599999986588955
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.3400000035762787,
+        0.46000000834465027,
+        0.550000011920929,
+        1.0
+      ],
+      "compiled_mesh_id": 4,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.1780000030994414,
+        0.23800000548362746,
+        0.09499999880790691,
+        0.14499999582767506,
+        0.05200000107288347,
+        0.05999999865889563
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 1.942890293094024e-16,
+      "geom_name": "geom_0004_mesh43",
+      "mesh_name": "mesh_0004_mesh43",
+      "parent_node_name": "mesh43",
+      "point_count": 24,
+      "rgba": [
+        0.34,
+        0.46,
+        0.55,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh43",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh43/mesh43",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.34,
+            0.46,
+            0.55,
+            1.0
+          ],
+          "material_index": 43,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 43,
+      "source_mesh_name": "mesh43",
+      "source_node_index": 43,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh43",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0004.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 5,
+      "body_name": "object_0005_mesh42",
+      "bounds_project_frame_m": [
+        0.02500000037252903,
+        0.11500000208616257,
+        -0.14499999582767487,
+        -0.0949999988079071,
+        0.07199999690055847,
+        0.0860000029206276
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 6,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 5,
+      "compiled_geom_pos": [
+        0.07000000122934578,
+        -0.11999999731779099,
+        0.07899999991059302
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.9599999785423279,
+        0.6899999976158142,
+        0.11999999731779099,
+        1.0
+      ],
+      "compiled_mesh_id": 5,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.024999999441206233,
+        0.11500000301748534,
+        -0.14499999582767506,
+        -0.09499999880790691,
+        0.07199999690055825,
+        0.08600000292062779
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 9.313227966600834e-10,
+      "geom_name": "geom_0005_mesh42",
+      "mesh_name": "mesh_0005_mesh42",
+      "parent_node_name": "mesh42",
+      "point_count": 24,
+      "rgba": [
+        0.96,
+        0.69,
+        0.12,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh42",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh42/mesh42",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.96,
+            0.69,
+            0.12,
+            1.0
+          ],
+          "material_index": 42,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 42,
+      "source_mesh_name": "mesh42",
+      "source_node_index": 42,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh42",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0005.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 6,
+      "body_name": "object_0006_mesh41",
+      "bounds_project_frame_m": [
+        0.08299999684095383,
+        0.19499999284744263,
+        -0.13249999284744263,
+        -0.10750000178813934,
+        0.0689999982714653,
+        0.0729999989271164
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 7,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 6,
+      "compiled_geom_pos": [
+        0.1389999948441982,
+        -0.11999999731779099,
+        0.07099999859929085
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 6,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.08299999684095358,
+        0.19499999284744282,
+        -0.13249999284744274,
+        -0.10750000178813925,
+        0.06899999827146507,
+        0.07299999892711663
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 2.498001805406602e-16,
+      "geom_name": "geom_0006_mesh41",
+      "mesh_name": "mesh_0006_mesh41",
+      "parent_node_name": "mesh41",
+      "point_count": 24,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh41",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh41/mesh41",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 41,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 41,
+      "source_mesh_name": "mesh41",
+      "source_node_index": 41,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh41",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0006.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 7,
+      "body_name": "object_0007_mesh40",
+      "bounds_project_frame_m": [
+        0.07000000029802322,
+        0.20800000429153442,
+        -0.14100000262260437,
+        -0.0989999994635582,
+        0.05999999865889549,
+        0.07000000029802322
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 8,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 7,
+      "compiled_geom_pos": [
+        0.13900000229477882,
+        -0.12000000104308128,
+        0.06499999947845936
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.9100000262260437,
+        0.3400000035762787,
+        0.07999999821186066,
+        1.0
+      ],
+      "compiled_mesh_id": 7,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.06999999657273263,
+        0.208000008016825,
+        -0.14100000262260454,
+        -0.09899999946355803,
+        0.059999998658895194,
+        0.07000000029802352
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 3.725290589895458e-09,
+      "geom_name": "geom_0007_mesh40",
+      "mesh_name": "mesh_0007_mesh40",
+      "parent_node_name": "mesh40",
+      "point_count": 24,
+      "rgba": [
+        0.91,
+        0.34,
+        0.08,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh40",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh40/mesh40",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.91,
+            0.34,
+            0.08,
+            1.0
+          ],
+          "material_index": 40,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 40,
+      "source_mesh_name": "mesh40",
+      "source_node_index": 40,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh40",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0007.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 8,
+      "body_name": "object_0008_mesh39",
+      "bounds_project_frame_m": [
+        0.19099999964237213,
+        0.22499999403953552,
+        -0.13699999451637268,
+        -0.10300000011920929,
+        0.0560000017285347,
+        0.06800000369548798
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 9,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 8,
+      "compiled_geom_pos": [
+        0.20800000013851763,
+        -0.12000000188924057,
+        0.06200000271201131
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 8,
+      "compiled_vertex_count": 64,
+      "compiled_world_bounds_m": [
+        0.19099999921464555,
+        0.2249999936118091,
+        -0.1369999953625321,
+        -0.10300000096536843,
+        0.05600000172853458,
+        0.06800000369548805
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 8.461594203090783e-10,
+      "geom_name": "geom_0008_mesh39",
+      "mesh_name": "mesh_0008_mesh39",
+      "parent_node_name": "mesh39",
+      "point_count": 128,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh39",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh39/mesh39",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 39,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 39,
+      "source_mesh_name": "mesh39",
+      "source_node_index": 39,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh39",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0008.stl",
+      "triangle_count": 124
+    },
+    {
+      "actor_id": 9,
+      "body_name": "object_0009_mesh38",
+      "bounds_project_frame_m": [
+        0.17800000309944153,
+        0.23800000548362732,
+        -0.14499999582767487,
+        -0.0949999988079071,
+        0.052000001072883606,
+        0.05999999865889549
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 10,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 9,
+      "compiled_geom_pos": [
+        0.20800000429153442,
+        -0.11999999731779099,
+        0.05599999986588955
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.3400000035762787,
+        0.46000000834465027,
+        0.550000011920929,
+        1.0
+      ],
+      "compiled_mesh_id": 9,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.1780000030994414,
+        0.23800000548362746,
+        -0.14499999582767506,
+        -0.09499999880790691,
+        0.05200000107288347,
+        0.05999999865889563
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 1.942890293094024e-16,
+      "geom_name": "geom_0009_mesh38",
+      "mesh_name": "mesh_0009_mesh38",
+      "parent_node_name": "mesh38",
+      "point_count": 24,
+      "rgba": [
+        0.34,
+        0.46,
+        0.55,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh38",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh38/mesh38",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.34,
+            0.46,
+            0.55,
+            1.0
+          ],
+          "material_index": 38,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 38,
+      "source_mesh_name": "mesh38",
+      "source_node_index": 38,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh38",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0009.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 10,
+      "body_name": "object_0010_mesh37",
+      "bounds_project_frame_m": [
+        -0.11500000208616257,
+        -0.02500000037252903,
+        0.0949999988079071,
+        0.14499999582767487,
+        0.07199999690055847,
+        0.0860000029206276
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 11,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 10,
+      "compiled_geom_pos": [
+        -0.0700000012293458,
+        0.11999999731779099,
+        0.07899999991059302
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.9599999785423279,
+        0.6899999976158142,
+        0.11999999731779099,
+        1.0
+      ],
+      "compiled_mesh_id": 10,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.11500000301748535,
+        -0.024999999441206247,
+        0.09499999880790691,
+        0.14499999582767506,
+        0.07199999690055825,
+        0.08600000292062779
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 9.313227827822956e-10,
+      "geom_name": "geom_0010_mesh37",
+      "mesh_name": "mesh_0010_mesh37",
+      "parent_node_name": "mesh37",
+      "point_count": 24,
+      "rgba": [
+        0.96,
+        0.69,
+        0.12,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh37",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh37/mesh37",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.96,
+            0.69,
+            0.12,
+            1.0
+          ],
+          "material_index": 37,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 37,
+      "source_mesh_name": "mesh37",
+      "source_node_index": 37,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh37",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0010.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 11,
+      "body_name": "object_0011_mesh36",
+      "bounds_project_frame_m": [
+        -0.19499999284744263,
+        -0.08299999684095383,
+        0.10750000178813934,
+        0.13249999284744263,
+        0.0689999982714653,
+        0.0729999989271164
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 12,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 11,
+      "compiled_geom_pos": [
+        -0.13899999484419823,
+        0.11999999731779099,
+        0.07099999859929085
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 11,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.19499999284744285,
+        -0.0829999968409536,
+        0.10750000178813925,
+        0.13249999284744274,
+        0.06899999827146507,
+        0.07299999892711663
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 2.3592239273284576e-16,
+      "geom_name": "geom_0011_mesh36",
+      "mesh_name": "mesh_0011_mesh36",
+      "parent_node_name": "mesh36",
+      "point_count": 24,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh36",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh36/mesh36",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 36,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 36,
+      "source_mesh_name": "mesh36",
+      "source_node_index": 36,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh36",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0011.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 12,
+      "body_name": "object_0012_mesh35",
+      "bounds_project_frame_m": [
+        -0.20800000429153442,
+        -0.07000000029802322,
+        0.0989999994635582,
+        0.14100000262260437,
+        0.05999999865889549,
+        0.07000000029802322
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 13,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 12,
+      "compiled_geom_pos": [
+        -0.13900000229477885,
+        0.1200000010430813,
+        0.06499999947845936
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.9100000262260437,
+        0.3400000035762787,
+        0.07999999821186066,
+        1.0
+      ],
+      "compiled_mesh_id": 12,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.20800000801682506,
+        -0.06999999657273266,
+        0.09899999946355804,
+        0.14100000262260454,
+        0.059999998658895194,
+        0.07000000029802352
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 3.7252906315288215e-09,
+      "geom_name": "geom_0012_mesh35",
+      "mesh_name": "mesh_0012_mesh35",
+      "parent_node_name": "mesh35",
+      "point_count": 24,
+      "rgba": [
+        0.91,
+        0.34,
+        0.08,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh35",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh35/mesh35",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.91,
+            0.34,
+            0.08,
+            1.0
+          ],
+          "material_index": 35,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 35,
+      "source_mesh_name": "mesh35",
+      "source_node_index": 35,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh35",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0012.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 13,
+      "body_name": "object_0013_mesh34",
+      "bounds_project_frame_m": [
+        -0.22499999403953552,
+        -0.19099999964237213,
+        0.10300000011920929,
+        0.13699999451637268,
+        0.0560000017285347,
+        0.06800000369548798
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 14,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 13,
+      "compiled_geom_pos": [
+        -0.20800000013851763,
+        0.12000000188924054,
+        0.0620000027120113
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 13,
+      "compiled_vertex_count": 64,
+      "compiled_world_bounds_m": [
+        -0.2249999936118091,
+        -0.19099999921464555,
+        0.1030000009653684,
+        0.13699999536253207,
+        0.056000001728534574,
+        0.06800000369548803
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 8.461593925535027e-10,
+      "geom_name": "geom_0013_mesh34",
+      "mesh_name": "mesh_0013_mesh34",
+      "parent_node_name": "mesh34",
+      "point_count": 128,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh34",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh34/mesh34",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 34,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 34,
+      "source_mesh_name": "mesh34",
+      "source_node_index": 34,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh34",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0013.stl",
+      "triangle_count": 124
+    },
+    {
+      "actor_id": 14,
+      "body_name": "object_0014_mesh33",
+      "bounds_project_frame_m": [
+        -0.23800000548362732,
+        -0.17800000309944153,
+        0.0949999988079071,
+        0.14499999582767487,
+        0.052000001072883606,
+        0.05999999865889549
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 15,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 14,
+      "compiled_geom_pos": [
+        -0.20800000429153445,
+        0.11999999731779099,
+        0.05599999986588955
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.3400000035762787,
+        0.46000000834465027,
+        0.550000011920929,
+        1.0
+      ],
+      "compiled_mesh_id": 14,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.23800000548362749,
+        -0.17800000309944142,
+        0.09499999880790691,
+        0.14499999582767506,
+        0.05200000107288347,
+        0.05999999865889563
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 1.942890293094024e-16,
+      "geom_name": "geom_0014_mesh33",
+      "mesh_name": "mesh_0014_mesh33",
+      "parent_node_name": "mesh33",
+      "point_count": 24,
+      "rgba": [
+        0.34,
+        0.46,
+        0.55,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh33",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh33/mesh33",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.34,
+            0.46,
+            0.55,
+            1.0
+          ],
+          "material_index": 33,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 33,
+      "source_mesh_name": "mesh33",
+      "source_node_index": 33,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh33",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0014.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 15,
+      "body_name": "object_0015_mesh32",
+      "bounds_project_frame_m": [
+        -0.11500000208616257,
+        -0.02500000037252903,
+        -0.14499999582767487,
+        -0.0949999988079071,
+        0.07199999690055847,
+        0.0860000029206276
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 16,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 15,
+      "compiled_geom_pos": [
+        -0.0700000012293458,
+        -0.11999999731779099,
+        0.07899999991059302
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.9599999785423279,
+        0.6899999976158142,
+        0.11999999731779099,
+        1.0
+      ],
+      "compiled_mesh_id": 15,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.11500000301748535,
+        -0.024999999441206247,
+        -0.14499999582767506,
+        -0.09499999880790691,
+        0.07199999690055825,
+        0.08600000292062779
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 9.313227827822956e-10,
+      "geom_name": "geom_0015_mesh32",
+      "mesh_name": "mesh_0015_mesh32",
+      "parent_node_name": "mesh32",
+      "point_count": 24,
+      "rgba": [
+        0.96,
+        0.69,
+        0.12,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh32",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh32/mesh32",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.96,
+            0.69,
+            0.12,
+            1.0
+          ],
+          "material_index": 32,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 32,
+      "source_mesh_name": "mesh32",
+      "source_node_index": 32,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh32",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0015.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 16,
+      "body_name": "object_0016_mesh31",
+      "bounds_project_frame_m": [
+        -0.19499999284744263,
+        -0.08299999684095383,
+        -0.13249999284744263,
+        -0.10750000178813934,
+        0.0689999982714653,
+        0.0729999989271164
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 17,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 16,
+      "compiled_geom_pos": [
+        -0.13899999484419823,
+        -0.11999999731779099,
+        0.07099999859929085
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 16,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.19499999284744285,
+        -0.0829999968409536,
+        -0.13249999284744274,
+        -0.10750000178813925,
+        0.06899999827146507,
+        0.07299999892711663
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 2.3592239273284576e-16,
+      "geom_name": "geom_0016_mesh31",
+      "mesh_name": "mesh_0016_mesh31",
+      "parent_node_name": "mesh31",
+      "point_count": 24,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh31",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh31/mesh31",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 31,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 31,
+      "source_mesh_name": "mesh31",
+      "source_node_index": 31,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh31",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0016.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 17,
+      "body_name": "object_0017_mesh30",
+      "bounds_project_frame_m": [
+        -0.20800000429153442,
+        -0.07000000029802322,
+        -0.14100000262260437,
+        -0.0989999994635582,
+        0.05999999865889549,
+        0.07000000029802322
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 18,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 17,
+      "compiled_geom_pos": [
+        -0.13900000229477885,
+        -0.12000000104308128,
+        0.06499999947845936
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.9100000262260437,
+        0.3400000035762787,
+        0.07999999821186066,
+        1.0
+      ],
+      "compiled_mesh_id": 17,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.20800000801682506,
+        -0.06999999657273266,
+        -0.14100000262260454,
+        -0.09899999946355803,
+        0.059999998658895194,
+        0.07000000029802352
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 3.7252906315288215e-09,
+      "geom_name": "geom_0017_mesh30",
+      "mesh_name": "mesh_0017_mesh30",
+      "parent_node_name": "mesh30",
+      "point_count": 24,
+      "rgba": [
+        0.91,
+        0.34,
+        0.08,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh30",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh30/mesh30",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.91,
+            0.34,
+            0.08,
+            1.0
+          ],
+          "material_index": 30,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 30,
+      "source_mesh_name": "mesh30",
+      "source_node_index": 30,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh30",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0017.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 18,
+      "body_name": "object_0018_mesh29",
+      "bounds_project_frame_m": [
+        -0.22499999403953552,
+        -0.19099999964237213,
+        -0.13699999451637268,
+        -0.10300000011920929,
+        0.0560000017285347,
+        0.06800000369548798
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 19,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 18,
+      "compiled_geom_pos": [
+        -0.20800000013851766,
+        -0.12000000188924055,
+        0.06200000271201131
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 18,
+      "compiled_vertex_count": 64,
+      "compiled_world_bounds_m": [
+        -0.22499999361180914,
+        -0.19099999921464558,
+        -0.13699999536253207,
+        -0.10300000096536842,
+        0.05600000172853458,
+        0.06800000369548805
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 8.461593925535027e-10,
+      "geom_name": "geom_0018_mesh29",
+      "mesh_name": "mesh_0018_mesh29",
+      "parent_node_name": "mesh29",
+      "point_count": 128,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh29",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh29/mesh29",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 29,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 29,
+      "source_mesh_name": "mesh29",
+      "source_node_index": 29,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh29",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0018.stl",
+      "triangle_count": 124
+    },
+    {
+      "actor_id": 19,
+      "body_name": "object_0019_mesh28",
+      "bounds_project_frame_m": [
+        -0.23800000548362732,
+        -0.17800000309944153,
+        -0.14499999582767487,
+        -0.0949999988079071,
+        0.052000001072883606,
+        0.05999999865889549
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 20,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 19,
+      "compiled_geom_pos": [
+        -0.20800000429153445,
+        -0.11999999731779099,
+        0.05599999986588955
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.3400000035762787,
+        0.46000000834465027,
+        0.550000011920929,
+        1.0
+      ],
+      "compiled_mesh_id": 19,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.23800000548362749,
+        -0.17800000309944142,
+        -0.14499999582767506,
+        -0.09499999880790691,
+        0.05200000107288347,
+        0.05999999865889563
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 1.942890293094024e-16,
+      "geom_name": "geom_0019_mesh28",
+      "mesh_name": "mesh_0019_mesh28",
+      "parent_node_name": "mesh28",
+      "point_count": 24,
+      "rgba": [
+        0.34,
+        0.46,
+        0.55,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh28",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh28/mesh28",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.34,
+            0.46,
+            0.55,
+            1.0
+          ],
+          "material_index": 28,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 28,
+      "source_mesh_name": "mesh28",
+      "source_node_index": 28,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh28",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0019.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 20,
+      "body_name": "object_0020_mesh27",
+      "bounds_project_frame_m": [
+        0.16899999976158142,
+        0.19099999964237213,
+        0.10300000011920929,
+        0.14900000393390656,
+        0.03400000184774399,
+        0.0560000017285347
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 21,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 20,
+      "compiled_geom_pos": [
+        0.18000000044946787,
+        0.1260000020265579,
+        0.04500000040679238
+      ],
+      "compiled_geom_quat": [
+        0.5000000000000007,
+        0.5000000000000007,
+        -0.5000000000000007,
+        0.5000000000000007
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 20,
+      "compiled_vertex_count": 80,
+      "compiled_world_bounds_m": [
+        0.16899999957774992,
+        0.19099999945854068,
+        0.10300000011920918,
+        0.1490000039339066,
+        0.03400000139771951,
+        0.0560000012785104
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 4.500244760174965e-10,
+      "geom_name": "geom_0020_mesh27",
+      "mesh_name": "mesh_0020_mesh27",
+      "parent_node_name": "mesh27",
+      "point_count": 160,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh27",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh27/mesh27",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 27,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 27,
+      "source_mesh_name": "mesh27",
+      "source_node_index": 27,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh27",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0020.stl",
+      "triangle_count": 156
+    },
+    {
+      "actor_id": 21,
+      "body_name": "object_0021_mesh26",
+      "bounds_project_frame_m": [
+        0.14499999582767487,
+        0.2150000035762787,
+        0.06499999761581421,
+        0.0989999994635582,
+        0.05400000140070915,
+        0.05999999865889549
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 22,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 21,
+      "compiled_geom_pos": [
+        0.1799999997019768,
+        0.0819999985396862,
+        0.057000000029802315
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.10000000149011612,
+        0.47999998927116394,
+        0.5600000023841858,
+        0.8999999761581421
+      ],
+      "compiled_mesh_id": 21,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.14499999582767475,
+        0.21500000357627885,
+        0.06499999761581407,
+        0.09899999946355834,
+        0.05400000140070899,
+        0.05999999865889564
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 1.6653345369377348e-16,
+      "geom_name": "geom_0021_mesh26",
+      "mesh_name": "mesh_0021_mesh26",
+      "parent_node_name": "mesh26",
+      "point_count": 24,
+      "rgba": [
+        0.1,
+        0.48,
+        0.56,
+        0.9
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh26",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh26/mesh26",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.1,
+            0.48,
+            0.56,
+            0.9
+          ],
+          "material_index": 26,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 26,
+      "source_mesh_name": "mesh26",
+      "source_node_index": 26,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh26",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0021.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 22,
+      "body_name": "object_0022_mesh25",
+      "bounds_project_frame_m": [
+        0.13750000298023224,
+        0.2224999964237213,
+        0.061000000685453415,
+        0.10300000011920929,
+        0.014999999664723873,
+        0.05299999937415123
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 23,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 22,
+      "compiled_geom_pos": [
+        0.1799999997019768,
+        0.08200000040233135,
+        0.03399999951943755
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.054999999701976776,
+        0.07500000298023224,
+        0.09000000357627869,
+        1.0
+      ],
+      "compiled_mesh_id": 22,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.13750000298023202,
+        0.2224999964237216,
+        0.06100000068545325,
+        0.10300000011920946,
+        0.015000000130384914,
+        0.05299999890849019
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 4.6566104097700567e-10,
+      "geom_name": "geom_0022_mesh25",
+      "mesh_name": "mesh_0022_mesh25",
+      "parent_node_name": "mesh25",
+      "point_count": 24,
+      "rgba": [
+        0.055,
+        0.075,
+        0.09,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh25",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh25/mesh25",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.055,
+            0.075,
+            0.09,
+            1.0
+          ],
+          "material_index": 25,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 25,
+      "source_mesh_name": "mesh25",
+      "source_node_index": 25,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh25",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0022.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 23,
+      "body_name": "object_0023_mesh24",
+      "bounds_project_frame_m": [
+        0.16099999845027924,
+        0.19900000095367432,
+        0.18000000715255737,
+        0.18799999356269836,
+        0.026000000536441803,
+        0.06400000303983688
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 24,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 23,
+      "compiled_geom_pos": [
+        0.18000000067835087,
+        0.18400000035762784,
+        0.04499999975750141
+      ],
+      "compiled_geom_quat": [
+        0.707106781186548,
+        0.0,
+        0.0,
+        0.707106781186548
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 23,
+      "compiled_vertex_count": 80,
+      "compiled_world_bounds_m": [
+        0.16099999756400815,
+        0.1990000000674033,
+        0.18000000715255732,
+        0.18799999356269836,
+        0.026000000368449017,
+        0.0640000028718441
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 8.862710842993948e-10,
+      "geom_name": "geom_0023_mesh24",
+      "mesh_name": "mesh_0023_mesh24",
+      "parent_node_name": "mesh24",
+      "point_count": 160,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh24",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh24/mesh24",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 24,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 24,
+      "source_mesh_name": "mesh24",
+      "source_node_index": 24,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh24",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0023.stl",
+      "triangle_count": 156
+    },
+    {
+      "actor_id": 24,
+      "body_name": "object_0024_mesh23",
+      "bounds_project_frame_m": [
+        0.13500000536441803,
+        0.22499999403953552,
+        0.14800000190734863,
+        0.19200000166893005,
+        0.0,
+        0.09000000357627869
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 25,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 24,
+      "compiled_geom_pos": [
+        0.17999999970465583,
+        0.17000000178813932,
+        0.045000000245344736
+      ],
+      "compiled_geom_quat": [
+        0.707106781186548,
+        0.0,
+        0.0,
+        0.707106781186548
+      ],
+      "compiled_geom_rgba": [
+        0.054999999701976776,
+        0.06499999761581421,
+        0.07500000298023224,
+        1.0
+      ],
+      "compiled_mesh_id": 24,
+      "compiled_vertex_count": 80,
+      "compiled_world_bounds_m": [
+        0.135000005367097,
+        0.22499999404221466,
+        0.14800000190734852,
+        0.1920000016689301,
+        -1.5427946073454102e-09,
+        0.09000000203348407
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 1.542794614284304e-09,
+      "geom_name": "geom_0024_mesh23",
+      "mesh_name": "mesh_0024_mesh23",
+      "parent_node_name": "mesh23",
+      "point_count": 160,
+      "rgba": [
+        0.055,
+        0.065,
+        0.075,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh23",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh23/mesh23",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.055,
+            0.065,
+            0.075,
+            1.0
+          ],
+          "material_index": 23,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 23,
+      "source_mesh_name": "mesh23",
+      "source_node_index": 23,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh23",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0024.stl",
+      "triangle_count": 156
+    },
+    {
+      "actor_id": 25,
+      "body_name": "object_0025_mesh22",
+      "bounds_project_frame_m": [
+        0.16899999976158142,
+        0.19099999964237213,
+        -0.14900000393390656,
+        -0.10300000011920929,
+        0.03400000184774399,
+        0.0560000017285347
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 26,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 25,
+      "compiled_geom_pos": [
+        0.18000000044946787,
+        -0.1260000020265579,
+        0.04500000040679238
+      ],
+      "compiled_geom_quat": [
+        0.5000000000000007,
+        0.5000000000000007,
+        -0.5000000000000007,
+        0.5000000000000007
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 25,
+      "compiled_vertex_count": 80,
+      "compiled_world_bounds_m": [
+        0.16899999957774992,
+        0.19099999945854068,
+        -0.1490000039339066,
+        -0.10300000011920918,
+        0.03400000139771951,
+        0.0560000012785104
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 4.500244760174965e-10,
+      "geom_name": "geom_0025_mesh22",
+      "mesh_name": "mesh_0025_mesh22",
+      "parent_node_name": "mesh22",
+      "point_count": 160,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh22",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh22/mesh22",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 22,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 22,
+      "source_mesh_name": "mesh22",
+      "source_node_index": 22,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh22",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0025.stl",
+      "triangle_count": 156
+    },
+    {
+      "actor_id": 26,
+      "body_name": "object_0026_mesh21",
+      "bounds_project_frame_m": [
+        0.14499999582767487,
+        0.2150000035762787,
+        -0.0989999994635582,
+        -0.06499999761581421,
+        0.05400000140070915,
+        0.05999999865889549
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 27,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 26,
+      "compiled_geom_pos": [
+        0.1799999997019768,
+        -0.0819999985396862,
+        0.057000000029802315
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.10000000149011612,
+        0.47999998927116394,
+        0.5600000023841858,
+        0.8999999761581421
+      ],
+      "compiled_mesh_id": 26,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.14499999582767475,
+        0.21500000357627885,
+        -0.09899999946355834,
+        -0.06499999761581407,
+        0.05400000140070899,
+        0.05999999865889564
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 1.6653345369377348e-16,
+      "geom_name": "geom_0026_mesh21",
+      "mesh_name": "mesh_0026_mesh21",
+      "parent_node_name": "mesh21",
+      "point_count": 24,
+      "rgba": [
+        0.1,
+        0.48,
+        0.56,
+        0.9
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh21",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh21/mesh21",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.1,
+            0.48,
+            0.56,
+            0.9
+          ],
+          "material_index": 21,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 21,
+      "source_mesh_name": "mesh21",
+      "source_node_index": 21,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh21",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0026.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 27,
+      "body_name": "object_0027_mesh20",
+      "bounds_project_frame_m": [
+        0.13750000298023224,
+        0.2224999964237213,
+        -0.10300000011920929,
+        -0.061000000685453415,
+        0.014999999664723873,
+        0.05299999937415123
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 28,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 27,
+      "compiled_geom_pos": [
+        0.1799999997019768,
+        -0.08200000040233135,
+        0.03399999951943755
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.054999999701976776,
+        0.07500000298023224,
+        0.09000000357627869,
+        1.0
+      ],
+      "compiled_mesh_id": 27,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.13750000298023202,
+        0.2224999964237216,
+        -0.10300000011920946,
+        -0.06100000068545325,
+        0.015000000130384914,
+        0.05299999890849019
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 4.6566104097700567e-10,
+      "geom_name": "geom_0027_mesh20",
+      "mesh_name": "mesh_0027_mesh20",
+      "parent_node_name": "mesh20",
+      "point_count": 24,
+      "rgba": [
+        0.055,
+        0.075,
+        0.09,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh20",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh20/mesh20",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.055,
+            0.075,
+            0.09,
+            1.0
+          ],
+          "material_index": 20,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 20,
+      "source_mesh_name": "mesh20",
+      "source_node_index": 20,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh20",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0027.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 28,
+      "body_name": "object_0028_mesh19",
+      "bounds_project_frame_m": [
+        0.16099999845027924,
+        0.19900000095367432,
+        -0.18799999356269836,
+        -0.18000000715255737,
+        0.026000000536441803,
+        0.06400000303983688
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 29,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 28,
+      "compiled_geom_pos": [
+        0.18000000067835087,
+        -0.18400000035762779,
+        0.04499999975750141
+      ],
+      "compiled_geom_quat": [
+        0.707106781186548,
+        0.0,
+        0.0,
+        0.707106781186548
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 28,
+      "compiled_vertex_count": 80,
+      "compiled_world_bounds_m": [
+        0.16099999756400815,
+        0.1990000000674033,
+        -0.1879999935626983,
+        -0.18000000715255726,
+        0.026000000368449017,
+        0.0640000028718441
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 8.862710842993948e-10,
+      "geom_name": "geom_0028_mesh19",
+      "mesh_name": "mesh_0028_mesh19",
+      "parent_node_name": "mesh19",
+      "point_count": 160,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh19",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh19/mesh19",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 19,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 19,
+      "source_mesh_name": "mesh19",
+      "source_node_index": 19,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh19",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0028.stl",
+      "triangle_count": 156
+    },
+    {
+      "actor_id": 29,
+      "body_name": "object_0029_mesh18",
+      "bounds_project_frame_m": [
+        0.13500000536441803,
+        0.22499999403953552,
+        -0.19200000166893005,
+        -0.14800000190734863,
+        0.0,
+        0.09000000357627869
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 30,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 29,
+      "compiled_geom_pos": [
+        0.17999999970465583,
+        -0.1700000017881393,
+        0.045000000245344736
+      ],
+      "compiled_geom_quat": [
+        0.707106781186548,
+        0.0,
+        0.0,
+        0.707106781186548
+      ],
+      "compiled_geom_rgba": [
+        0.054999999701976776,
+        0.06499999761581421,
+        0.07500000298023224,
+        1.0
+      ],
+      "compiled_mesh_id": 29,
+      "compiled_vertex_count": 80,
+      "compiled_world_bounds_m": [
+        0.135000005367097,
+        0.22499999404221466,
+        -0.19200000166893008,
+        -0.1480000019073485,
+        -1.5427946073454102e-09,
+        0.09000000203348407
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 1.542794614284304e-09,
+      "geom_name": "geom_0029_mesh18",
+      "mesh_name": "mesh_0029_mesh18",
+      "parent_node_name": "mesh18",
+      "point_count": 160,
+      "rgba": [
+        0.055,
+        0.065,
+        0.075,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh18",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh18/mesh18",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.055,
+            0.065,
+            0.075,
+            1.0
+          ],
+          "material_index": 18,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 18,
+      "source_mesh_name": "mesh18",
+      "source_node_index": 18,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh18",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0029.stl",
+      "triangle_count": 156
+    },
+    {
+      "actor_id": 30,
+      "body_name": "object_0030_mesh17",
+      "bounds_project_frame_m": [
+        -0.19099999964237213,
+        -0.16899999976158142,
+        0.10300000011920929,
+        0.14900000393390656,
+        0.03400000184774399,
+        0.0560000017285347
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 31,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 30,
+      "compiled_geom_pos": [
+        -0.1800000004494679,
+        0.12600000202655795,
+        0.045000000406792376
+      ],
+      "compiled_geom_quat": [
+        0.5000000000000007,
+        0.5000000000000007,
+        -0.5000000000000007,
+        0.5000000000000007
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 30,
+      "compiled_vertex_count": 80,
+      "compiled_world_bounds_m": [
+        -0.1909999994585407,
+        -0.16899999957774994,
+        0.10300000011920923,
+        0.14900000393390667,
+        0.034000001397719505,
+        0.056000001278510396
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 4.500244829563904e-10,
+      "geom_name": "geom_0030_mesh17",
+      "mesh_name": "mesh_0030_mesh17",
+      "parent_node_name": "mesh17",
+      "point_count": 160,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh17",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh17/mesh17",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 17,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 17,
+      "source_mesh_name": "mesh17",
+      "source_node_index": 17,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh17",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0030.stl",
+      "triangle_count": 156
+    },
+    {
+      "actor_id": 31,
+      "body_name": "object_0031_mesh16",
+      "bounds_project_frame_m": [
+        -0.2150000035762787,
+        -0.14499999582767487,
+        0.06499999761581421,
+        0.0989999994635582,
+        0.05400000140070915,
+        0.05999999865889549
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 32,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 31,
+      "compiled_geom_pos": [
+        -0.1799999997019768,
+        0.0819999985396862,
+        0.057000000029802315
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.10000000149011612,
+        0.47999998927116394,
+        0.5600000023841858,
+        0.8999999761581421
+      ],
+      "compiled_mesh_id": 31,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.21500000357627885,
+        -0.14499999582767475,
+        0.06499999761581407,
+        0.09899999946355834,
+        0.05400000140070899,
+        0.05999999865889564
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 1.6653345369377348e-16,
+      "geom_name": "geom_0031_mesh16",
+      "mesh_name": "mesh_0031_mesh16",
+      "parent_node_name": "mesh16",
+      "point_count": 24,
+      "rgba": [
+        0.1,
+        0.48,
+        0.56,
+        0.9
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh16",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh16/mesh16",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.1,
+            0.48,
+            0.56,
+            0.9
+          ],
+          "material_index": 16,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 16,
+      "source_mesh_name": "mesh16",
+      "source_node_index": 16,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh16",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0031.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 32,
+      "body_name": "object_0032_mesh15",
+      "bounds_project_frame_m": [
+        -0.2224999964237213,
+        -0.13750000298023224,
+        0.061000000685453415,
+        0.10300000011920929,
+        0.014999999664723873,
+        0.05299999937415123
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 33,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 32,
+      "compiled_geom_pos": [
+        -0.1799999997019768,
+        0.08200000040233135,
+        0.03399999951943755
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.054999999701976776,
+        0.07500000298023224,
+        0.09000000357627869,
+        1.0
+      ],
+      "compiled_mesh_id": 32,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.2224999964237216,
+        -0.13750000298023202,
+        0.06100000068545325,
+        0.10300000011920946,
+        0.015000000130384914,
+        0.05299999890849019
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 4.6566104097700567e-10,
+      "geom_name": "geom_0032_mesh15",
+      "mesh_name": "mesh_0032_mesh15",
+      "parent_node_name": "mesh15",
+      "point_count": 24,
+      "rgba": [
+        0.055,
+        0.075,
+        0.09,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh15",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh15/mesh15",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.055,
+            0.075,
+            0.09,
+            1.0
+          ],
+          "material_index": 15,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 15,
+      "source_mesh_name": "mesh15",
+      "source_node_index": 15,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh15",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0032.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 33,
+      "body_name": "object_0033_mesh14",
+      "bounds_project_frame_m": [
+        -0.19900000095367432,
+        -0.16099999845027924,
+        0.18000000715255737,
+        0.18799999356269836,
+        0.026000000536441803,
+        0.06400000303983688
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 34,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 33,
+      "compiled_geom_pos": [
+        -0.1800000006783508,
+        0.1840000003576278,
+        0.044999999757501415
+      ],
+      "compiled_geom_quat": [
+        0.707106781186548,
+        0.0,
+        0.0,
+        0.707106781186548
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 33,
+      "compiled_vertex_count": 80,
+      "compiled_world_bounds_m": [
+        -0.19900000006740323,
+        -0.1609999975640081,
+        0.1800000071525573,
+        0.18799999356269834,
+        0.026000000368449024,
+        0.0640000028718441
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 8.862711398105461e-10,
+      "geom_name": "geom_0033_mesh14",
+      "mesh_name": "mesh_0033_mesh14",
+      "parent_node_name": "mesh14",
+      "point_count": 160,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh14",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh14/mesh14",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 14,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 14,
+      "source_mesh_name": "mesh14",
+      "source_node_index": 14,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh14",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0033.stl",
+      "triangle_count": 156
+    },
+    {
+      "actor_id": 34,
+      "body_name": "object_0034_mesh13",
+      "bounds_project_frame_m": [
+        -0.22499999403953552,
+        -0.13500000536441803,
+        0.14800000190734863,
+        0.19200000166893005,
+        0.0,
+        0.09000000357627869
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 35,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 34,
+      "compiled_geom_pos": [
+        -0.17999999970465594,
+        0.1700000017881393,
+        0.045000000245344736
+      ],
+      "compiled_geom_quat": [
+        0.707106781186548,
+        0.0,
+        0.0,
+        0.707106781186548
+      ],
+      "compiled_geom_rgba": [
+        0.054999999701976776,
+        0.06499999761581421,
+        0.07500000298023224,
+        1.0
+      ],
+      "compiled_mesh_id": 34,
+      "compiled_vertex_count": 80,
+      "compiled_world_bounds_m": [
+        -0.22499999404221477,
+        -0.1350000053670971,
+        0.1480000019073485,
+        0.19200000166893008,
+        -1.5427946073454102e-09,
+        0.09000000203348407
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 1.542794614284304e-09,
+      "geom_name": "geom_0034_mesh13",
+      "mesh_name": "mesh_0034_mesh13",
+      "parent_node_name": "mesh13",
+      "point_count": 160,
+      "rgba": [
+        0.055,
+        0.065,
+        0.075,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh13",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh13/mesh13",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.055,
+            0.065,
+            0.075,
+            1.0
+          ],
+          "material_index": 13,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 13,
+      "source_mesh_name": "mesh13",
+      "source_node_index": 13,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh13",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0034.stl",
+      "triangle_count": 156
+    },
+    {
+      "actor_id": 35,
+      "body_name": "object_0035_mesh12",
+      "bounds_project_frame_m": [
+        -0.19099999964237213,
+        -0.16899999976158142,
+        -0.14900000393390656,
+        -0.10300000011920929,
+        0.03400000184774399,
+        0.0560000017285347
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 36,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 35,
+      "compiled_geom_pos": [
+        -0.1800000004494679,
+        -0.126000002026558,
+        0.045000000406792376
+      ],
+      "compiled_geom_quat": [
+        0.5000000000000007,
+        0.5000000000000007,
+        -0.5000000000000007,
+        0.5000000000000007
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 35,
+      "compiled_vertex_count": 80,
+      "compiled_world_bounds_m": [
+        -0.1909999994585407,
+        -0.16899999957774994,
+        -0.14900000393390672,
+        -0.10300000011920929,
+        0.034000001397719505,
+        0.056000001278510396
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 4.500244829563904e-10,
+      "geom_name": "geom_0035_mesh12",
+      "mesh_name": "mesh_0035_mesh12",
+      "parent_node_name": "mesh12",
+      "point_count": 160,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh12",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh12/mesh12",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 12,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 12,
+      "source_mesh_name": "mesh12",
+      "source_node_index": 12,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh12",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0035.stl",
+      "triangle_count": 156
+    },
+    {
+      "actor_id": 36,
+      "body_name": "object_0036_mesh11",
+      "bounds_project_frame_m": [
+        -0.2150000035762787,
+        -0.14499999582767487,
+        -0.0989999994635582,
+        -0.06499999761581421,
+        0.05400000140070915,
+        0.05999999865889549
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 37,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 36,
+      "compiled_geom_pos": [
+        -0.1799999997019768,
+        -0.0819999985396862,
+        0.057000000029802315
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.10000000149011612,
+        0.47999998927116394,
+        0.5600000023841858,
+        0.8999999761581421
+      ],
+      "compiled_mesh_id": 36,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.21500000357627885,
+        -0.14499999582767475,
+        -0.09899999946355834,
+        -0.06499999761581407,
+        0.05400000140070899,
+        0.05999999865889564
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 1.6653345369377348e-16,
+      "geom_name": "geom_0036_mesh11",
+      "mesh_name": "mesh_0036_mesh11",
+      "parent_node_name": "mesh11",
+      "point_count": 24,
+      "rgba": [
+        0.1,
+        0.48,
+        0.56,
+        0.9
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh11",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh11/mesh11",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.1,
+            0.48,
+            0.56,
+            0.9
+          ],
+          "material_index": 11,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 11,
+      "source_mesh_name": "mesh11",
+      "source_node_index": 11,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh11",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0036.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 37,
+      "body_name": "object_0037_mesh10",
+      "bounds_project_frame_m": [
+        -0.2224999964237213,
+        -0.13750000298023224,
+        -0.10300000011920929,
+        -0.061000000685453415,
+        0.014999999664723873,
+        0.05299999937415123
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 38,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 37,
+      "compiled_geom_pos": [
+        -0.1799999997019768,
+        -0.08200000040233135,
+        0.03399999951943755
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.054999999701976776,
+        0.07500000298023224,
+        0.09000000357627869,
+        1.0
+      ],
+      "compiled_mesh_id": 37,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.2224999964237216,
+        -0.13750000298023202,
+        -0.10300000011920946,
+        -0.06100000068545325,
+        0.015000000130384914,
+        0.05299999890849019
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 4.6566104097700567e-10,
+      "geom_name": "geom_0037_mesh10",
+      "mesh_name": "mesh_0037_mesh10",
+      "parent_node_name": "mesh10",
+      "point_count": 24,
+      "rgba": [
+        0.055,
+        0.075,
+        0.09,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh10",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh10/mesh10",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.055,
+            0.075,
+            0.09,
+            1.0
+          ],
+          "material_index": 10,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 10,
+      "source_mesh_name": "mesh10",
+      "source_node_index": 10,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh10",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0037.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 38,
+      "body_name": "object_0038_mesh9",
+      "bounds_project_frame_m": [
+        -0.19900000095367432,
+        -0.16099999845027924,
+        -0.18799999356269836,
+        -0.18000000715255737,
+        0.026000000536441803,
+        0.06400000303983688
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 39,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 38,
+      "compiled_geom_pos": [
+        -0.1800000006783508,
+        -0.1840000003576279,
+        0.044999999757501415
+      ],
+      "compiled_geom_quat": [
+        0.707106781186548,
+        0.0,
+        0.0,
+        0.707106781186548
+      ],
+      "compiled_geom_rgba": [
+        0.6800000071525574,
+        0.7200000286102295,
+        0.75,
+        1.0
+      ],
+      "compiled_mesh_id": 38,
+      "compiled_vertex_count": 80,
+      "compiled_world_bounds_m": [
+        -0.19900000006740323,
+        -0.1609999975640081,
+        -0.18799999356269842,
+        -0.18000000715255737,
+        0.026000000368449024,
+        0.0640000028718441
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 8.862711398105461e-10,
+      "geom_name": "geom_0038_mesh9",
+      "mesh_name": "mesh_0038_mesh9",
+      "parent_node_name": "mesh9",
+      "point_count": 160,
+      "rgba": [
+        0.68,
+        0.72,
+        0.75,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh9",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh9/mesh9",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.68,
+            0.72,
+            0.75,
+            1.0
+          ],
+          "material_index": 9,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 9,
+      "source_mesh_name": "mesh9",
+      "source_node_index": 9,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh9",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0038.stl",
+      "triangle_count": 156
+    },
+    {
+      "actor_id": 39,
+      "body_name": "object_0039_mesh8",
+      "bounds_project_frame_m": [
+        -0.22499999403953552,
+        -0.13500000536441803,
+        -0.19200000166893005,
+        -0.14800000190734863,
+        0.0,
+        0.09000000357627869
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 40,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 39,
+      "compiled_geom_pos": [
+        -0.17999999970465594,
+        -0.1700000017881393,
+        0.045000000245344736
+      ],
+      "compiled_geom_quat": [
+        0.707106781186548,
+        0.0,
+        0.0,
+        0.707106781186548
+      ],
+      "compiled_geom_rgba": [
+        0.054999999701976776,
+        0.06499999761581421,
+        0.07500000298023224,
+        1.0
+      ],
+      "compiled_mesh_id": 39,
+      "compiled_vertex_count": 80,
+      "compiled_world_bounds_m": [
+        -0.22499999404221477,
+        -0.1350000053670971,
+        -0.19200000166893008,
+        -0.1480000019073485,
+        -1.5427946073454102e-09,
+        0.09000000203348407
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 1.542794614284304e-09,
+      "geom_name": "geom_0039_mesh8",
+      "mesh_name": "mesh_0039_mesh8",
+      "parent_node_name": "mesh8",
+      "point_count": 160,
+      "rgba": [
+        0.055,
+        0.065,
+        0.075,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh8",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh8/mesh8",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.055,
+            0.065,
+            0.075,
+            1.0
+          ],
+          "material_index": 8,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 8,
+      "source_mesh_name": "mesh8",
+      "source_node_index": 8,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh8",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0039.stl",
+      "triangle_count": 156
+    },
+    {
+      "actor_id": 40,
+      "body_name": "object_0040_mesh7",
+      "bounds_project_frame_m": [
+        0.25,
+        0.3100000023841858,
+        -0.1850000023841858,
+        0.1850000023841858,
+        0.012000000104308128,
+        0.04800000041723251
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 41,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 40,
+      "compiled_geom_pos": [
+        0.2800000011920929,
+        0.0,
+        0.030000000260770324
+      ],
+      "compiled_geom_quat": [
+        0.5000000000000007,
+        0.5000000000000007,
+        -0.5000000000000007,
+        0.5000000000000007
+      ],
+      "compiled_geom_rgba": [
+        0.3400000035762787,
+        0.46000000834465027,
+        0.550000011920929,
+        1.0
+      ],
+      "compiled_mesh_id": 40,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        0.24999999999999986,
+        0.3100000023841859,
+        -0.18500000238418637,
+        0.18500000238418637,
+        0.011999999172985016,
+        0.04800000134855563
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 9.31323115849203e-10,
+      "geom_name": "geom_0040_mesh7",
+      "mesh_name": "mesh_0040_mesh7",
+      "parent_node_name": "mesh7",
+      "point_count": 24,
+      "rgba": [
+        0.34,
+        0.46,
+        0.55,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh7",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh7/mesh7",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.34,
+            0.46,
+            0.55,
+            1.0
+          ],
+          "material_index": 7,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 7,
+      "source_mesh_name": "mesh7",
+      "source_node_index": 7,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh7",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0040.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 41,
+      "body_name": "object_0041_mesh6",
+      "bounds_project_frame_m": [
+        -0.3100000023841858,
+        -0.25,
+        -0.1850000023841858,
+        0.1850000023841858,
+        0.012000000104308128,
+        0.04800000041723251
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 42,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 41,
+      "compiled_geom_pos": [
+        -0.2800000011920929,
+        0.0,
+        0.030000000260770324
+      ],
+      "compiled_geom_quat": [
+        0.5000000000000007,
+        0.5000000000000007,
+        -0.5000000000000007,
+        0.5000000000000007
+      ],
+      "compiled_geom_rgba": [
+        0.3400000035762787,
+        0.46000000834465027,
+        0.550000011920929,
+        1.0
+      ],
+      "compiled_mesh_id": 41,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.3100000023841859,
+        -0.24999999999999986,
+        -0.18500000238418637,
+        0.18500000238418637,
+        0.011999999172985016,
+        0.04800000134855563
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 9.31323115849203e-10,
+      "geom_name": "geom_0041_mesh6",
+      "mesh_name": "mesh_0041_mesh6",
+      "parent_node_name": "mesh6",
+      "point_count": 24,
+      "rgba": [
+        0.34,
+        0.46,
+        0.55,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh6",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh6/mesh6",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.34,
+            0.46,
+            0.55,
+            1.0
+          ],
+          "material_index": 6,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 6,
+      "source_mesh_name": "mesh6",
+      "source_node_index": 6,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh6",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0041.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 42,
+      "body_name": "object_0042_mesh5",
+      "bounds_project_frame_m": [
+        -0.10499999672174454,
+        0.10499999672174454,
+        0.11299999803304672,
+        0.14300000667572021,
+        0.019999999552965164,
+        0.04600000008940697
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 43,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 42,
+      "compiled_geom_pos": [
+        0.0,
+        0.12800000235438344,
+        0.032999999821186066
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.054999999701976776,
+        0.07500000298023224,
+        0.09000000357627869,
+        1.0
+      ],
+      "compiled_mesh_id": 42,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.10499999672174501,
+        0.10499999672174501,
+        0.11299999803304657,
+        0.1430000066757203,
+        0.019999999552964692,
+        0.04600000008940744
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 4.718447854656915e-16,
+      "geom_name": "geom_0042_mesh5",
+      "mesh_name": "mesh_0042_mesh5",
+      "parent_node_name": "mesh5",
+      "point_count": 24,
+      "rgba": [
+        0.055,
+        0.075,
+        0.09,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh5",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh5/mesh5",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.055,
+            0.075,
+            0.09,
+            1.0
+          ],
+          "material_index": 5,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 5,
+      "source_mesh_name": "mesh5",
+      "source_node_index": 5,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh5",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0042.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 43,
+      "body_name": "object_0043_mesh4",
+      "bounds_project_frame_m": [
+        -0.12999999523162842,
+        0.12999999523162842,
+        0.11100000143051147,
+        0.14499999582767487,
+        0.05400000140070915,
+        0.05999999865889549
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 44,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 43,
+      "compiled_geom_pos": [
+        0.0,
+        0.12799999862909317,
+        0.05700000002980232
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.3400000035762787,
+        0.46000000834465027,
+        0.550000011920929,
+        0.9200000166893005
+      ],
+      "compiled_mesh_id": 43,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.12999999523162895,
+        0.12999999523162895,
+        0.11100000143051134,
+        0.144999995827675,
+        0.05400000140070862,
+        0.05999999865889603
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 5.342948306008566e-16,
+      "geom_name": "geom_0043_mesh4",
+      "mesh_name": "mesh_0043_mesh4",
+      "parent_node_name": "mesh4",
+      "point_count": 24,
+      "rgba": [
+        0.34,
+        0.46,
+        0.55,
+        0.92
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh4",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh4/mesh4",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.34,
+            0.46,
+            0.55,
+            0.92
+          ],
+          "material_index": 4,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 4,
+      "source_mesh_name": "mesh4",
+      "source_node_index": 4,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh4",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0043.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 44,
+      "body_name": "object_0044_mesh3",
+      "bounds_project_frame_m": [
+        -0.2800000011920929,
+        0.2800000011920929,
+        0.1080000028014183,
+        0.14800000190734863,
+        0.012000000104308128,
+        0.05400000140070915
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 45,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 44,
+      "compiled_geom_pos": [
+        0.0,
+        0.12800000235438347,
+        0.03300000075250864
+      ],
+      "compiled_geom_quat": [
+        0.5000000000000007,
+        0.5000000000000007,
+        0.5000000000000007,
+        0.5000000000000007
+      ],
+      "compiled_geom_rgba": [
+        0.20000000298023224,
+        0.3100000023841858,
+        0.4000000059604645,
+        1.0
+      ],
+      "compiled_mesh_id": 44,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.2800000011920937,
+        0.2800000011920937,
+        0.1080000028014182,
+        0.14800000190734874,
+        0.011999999172984752,
+        0.05400000233203253
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 9.313233795271714e-10,
+      "geom_name": "geom_0044_mesh3",
+      "mesh_name": "mesh_0044_mesh3",
+      "parent_node_name": "mesh3",
+      "point_count": 24,
+      "rgba": [
+        0.2,
+        0.31,
+        0.4,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh3",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh3/mesh3",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.2,
+            0.31,
+            0.4,
+            1.0
+          ],
+          "material_index": 3,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 3,
+      "source_mesh_name": "mesh3",
+      "source_node_index": 3,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh3",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0044.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 45,
+      "body_name": "object_0045_mesh2",
+      "bounds_project_frame_m": [
+        -0.10499999672174454,
+        0.10499999672174454,
+        -0.14300000667572021,
+        -0.11299999803304672,
+        0.019999999552965164,
+        0.04600000008940697
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 46,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 45,
+      "compiled_geom_pos": [
+        0.0,
+        -0.12800000235438344,
+        0.032999999821186066
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.054999999701976776,
+        0.07500000298023224,
+        0.09000000357627869,
+        1.0
+      ],
+      "compiled_mesh_id": 45,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.10499999672174501,
+        0.10499999672174501,
+        -0.1430000066757203,
+        -0.11299999803304657,
+        0.019999999552964692,
+        0.04600000008940744
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 4.718447854656915e-16,
+      "geom_name": "geom_0045_mesh2",
+      "mesh_name": "mesh_0045_mesh2",
+      "parent_node_name": "mesh2",
+      "point_count": 24,
+      "rgba": [
+        0.055,
+        0.075,
+        0.09,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh2",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh2/mesh2",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.055,
+            0.075,
+            0.09,
+            1.0
+          ],
+          "material_index": 2,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 2,
+      "source_mesh_name": "mesh2",
+      "source_node_index": 2,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh2",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0045.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 46,
+      "body_name": "object_0046_mesh1",
+      "bounds_project_frame_m": [
+        -0.12999999523162842,
+        0.12999999523162842,
+        -0.14499999582767487,
+        -0.11100000143051147,
+        0.05400000140070915,
+        0.05999999865889549
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 47,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 46,
+      "compiled_geom_pos": [
+        0.0,
+        -0.12799999862909317,
+        0.05700000002980232
+      ],
+      "compiled_geom_quat": [
+        0.0,
+        0.7071067811865489,
+        0.0,
+        0.7071067811865489
+      ],
+      "compiled_geom_rgba": [
+        0.3400000035762787,
+        0.46000000834465027,
+        0.550000011920929,
+        0.9200000166893005
+      ],
+      "compiled_mesh_id": 46,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.12999999523162895,
+        0.12999999523162895,
+        -0.144999995827675,
+        -0.11100000143051134,
+        0.05400000140070862,
+        0.05999999865889603
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 5.342948306008566e-16,
+      "geom_name": "geom_0046_mesh1",
+      "mesh_name": "mesh_0046_mesh1",
+      "parent_node_name": "mesh1",
+      "point_count": 24,
+      "rgba": [
+        0.34,
+        0.46,
+        0.55,
+        0.92
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh1",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh1/mesh1",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.34,
+            0.46,
+            0.55,
+            0.92
+          ],
+          "material_index": 1,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 1,
+      "source_mesh_name": "mesh1",
+      "source_node_index": 1,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh1",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0046.stl",
+      "triangle_count": 12
+    },
+    {
+      "actor_id": 47,
+      "body_name": "object_0047_mesh0",
+      "bounds_project_frame_m": [
+        -0.2800000011920929,
+        0.2800000011920929,
+        -0.14800000190734863,
+        -0.1080000028014183,
+        0.012000000104308128,
+        0.05400000140070915
+      ],
+      "collision_disabled": true,
+      "compile_status": "COMPILED_VISUAL_ONLY_TRIANGLE_SURFACE",
+      "compiled_body_id": 48,
+      "compiled_collision_disabled": true,
+      "compiled_geom_id": 47,
+      "compiled_geom_pos": [
+        0.0,
+        -0.12800000235438347,
+        0.03300000075250864
+      ],
+      "compiled_geom_quat": [
+        0.5000000000000007,
+        0.5000000000000007,
+        0.5000000000000007,
+        0.5000000000000007
+      ],
+      "compiled_geom_rgba": [
+        0.20000000298023224,
+        0.3100000023841858,
+        0.4000000059604645,
+        1.0
+      ],
+      "compiled_mesh_id": 47,
+      "compiled_vertex_count": 8,
+      "compiled_world_bounds_m": [
+        -0.2800000011920937,
+        0.2800000011920937,
+        -0.14800000190734874,
+        -0.1080000028014182,
+        0.011999999172984752,
+        0.05400000233203253
+      ],
+      "compiled_world_bounds_match_vtk_within_0_1mm": true,
+      "compiled_world_bounds_max_abs_delta_m": 9.313233795271714e-10,
+      "geom_name": "geom_0047_mesh0",
+      "mesh_name": "mesh_0047_mesh0",
+      "parent_node_name": "mesh0",
+      "point_count": 24,
+      "rgba": [
+        0.2,
+        0.31,
+        0.4,
+        1.0
+      ],
+      "rgba_source": "GLTF_PBR_BASE_COLOR_FACTOR",
+      "scene_node_name": "mesh0",
+      "scene_node_path": "/assembly/ProjectFrame_to_glTF_StandardFrame/RendererNode/mesh0/mesh0",
+      "source_materials": [
+        {
+          "base_color_factor": [
+            0.2,
+            0.31,
+            0.4,
+            1.0
+          ],
+          "material_index": 0,
+          "material_name": "",
+          "mode": 4,
+          "primitive_index": 0,
+          "texture_info_present": false
+        }
+      ],
+      "source_mesh_index": 0,
+      "source_mesh_name": "mesh0",
+      "source_node_index": 0,
+      "source_node_path": "/ProjectFrame_to_glTF_StandardFrame/Renderer Node/mesh0",
+      "source_primitive_count": 1,
+      "source_primitive_modes": [
+        4
+      ],
+      "source_world_matrix": [
+        [
+          0.0,
+          0.001,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.001,
+          0.0
+        ],
+        [
+          0.001,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stl_file": "scene_object_0047.stl",
+      "triangle_count": 12
+    }
+  ],
+  "render": {
+    "camera_azimuth_deg": 135.0,
+    "camera_distance_m": 1.4880000114440917,
+    "camera_elevation_deg": -24.0,
+    "camera_lookat_project_m": [
+      0.0,
+      0.0,
+      0.04500000178813934
+    ],
+    "format": "RGB",
+    "height_px": 800,
+    "path": "simulation/results/cad_gltf_mujoco_scene_object_inventory_v1/previews/parking_robot_compact_v2_retracted_standard_pilot_scene_objects_preview_v1.png",
+    "sha256": "944d4cf48aa7afa63435f2a149d797648ac802ac7a139a056a30decd5dc67aff",
+    "width_px": 1280
+  },
+  "render_path": "simulation/results/cad_gltf_mujoco_scene_object_inventory_v1/previews/parking_robot_compact_v2_retracted_standard_pilot_scene_objects_preview_v1.png",
+  "report_path": "simulation/results/cad_gltf_mujoco_scene_object_inventory_v1/previews/parking_robot_compact_v2_retracted_standard_pilot_scene_objects_v1.json",
+  "rgb_render_written": true,
+  "schema_version": 1,
+  "source": "cad/exports/robot/parking_robot_compact_v2_retracted_standard_pilot.gltf",
+  "source_frame_policy": {
+    "gltf_to_project_matrix_column_major": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "mujoco_mesh_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mujoco_target_coordinate_frame": "project: +X forward, +Y left, +Z up",
+    "policy_authority": "asset.extras.coordinate_conversion produced by convert_project_gltf_to_standard.py",
+    "policy_id": "GLTF_STANDARD_METRES_Y_UP_Z_FORWARD_PILOT_METADATA",
+    "source_coordinate_frame": "glTF 2.0: right-handed, -X right, +Y up, +Z forward",
+    "source_frame_conversion_applied": false,
+    "source_to_mujoco_matrix_column_major": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "source_units": "metres",
+    "target_coordinate_frame": "glTF 2.0: right-handed, -X right, +Y up, +Z forward",
+    "target_units": "metres",
+    "world_transform_matrix_column_major": null
+  },
+  "source_sha256_after": "c991ab09fdbfe1096aa66776fa98a77dc3ac22c87b961a1c7a8cc25541abb49b",
+  "source_sha256_before": "c991ab09fdbfe1096aa66776fa98a77dc3ac22c87b961a1c7a8cc25541abb49b",
+  "source_unchanged": true,
+  "status": "GLTF_SCENE_OBJECTS_COMPILED_AS_SEPARATE_VISUAL_ONLY_MUJOCO_GEOMS"
+}
