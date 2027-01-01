@@ -151,3 +151,19 @@ def test_scene_hierarchy_map_rejects_duplicate_flat_actor_ids():
 
     with pytest.raises(ValueError, match="Duplicate flat_actor_id"):
         _actor_hierarchy_map(DuplicateAssembly(), 1)
+
+
+def test_glb_actor_names_resolve_back_to_original_unsanitized_source_nodes():
+    source = ROOT / "cad/exports/vehicle/elantra_se_2025_body_coordinate_aligned_v2.glb"
+    policy = resolve_source_frame_policy(source, ROOT)
+    actors, _ = import_scene_actor_catalog(
+        source, world_transform_matrix_column_major=policy["world_transform_matrix_column_major"]
+    )
+    source_nodes = {item.source_node_index: item for item in actors}
+    door_nodes = [item for item in actors if "Door_Handle" in item.parent_node_name]
+    assert len(door_nodes) == 4
+    assert any(item.source_node_transform and item.source_mesh_index is not None for item in door_nodes)
+    assert any(item.parent_node_name.endswith("_036") for item in door_nodes)
+    assert any(item.source_node_path.endswith("_-0.36") for item in door_nodes)
+    assert all(item.source_primitive_count == 1 for item in source_nodes.values())
+    assert all(item.source_materials[0]["material_index"] is not None for item in actors)
