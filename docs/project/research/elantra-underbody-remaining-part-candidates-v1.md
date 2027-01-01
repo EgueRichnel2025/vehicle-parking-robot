@@ -77,3 +77,10 @@ Les tests vérifient explicitement :
 - VEH-02 reste PARTIAL ; VEH-001/002 restent MISSING ; VEH-04, ROB-02 et MOB-01 restent BLOCKED.
 
 Seul un EPC/Shop Manual Hyundai authentifié applicable au VIN/build, ou l'identification physique contrôlée avec preuve, peut lever l'incertitude d'applicabilité. Les candidats de catalogue ne permettent aucune décision de contact, levage, fabrication ou exploitation.
+
+
+## 7. Recoupement supplémentaire du cache inférieur avant et du carter d'huile
+
+La page HyundaiPartsDeal 2025 Elantra Gas / Engine / Under Cover liste `29110-AA000` comme `Panel Assy-Under Cover` pour l'option `2.0L - NU PE / DOHC - MPI` (note de package `VEHICLE PACKAGE - SPORTS`). La page filtrée 2025 Elantra SE 2.0L d'OEM Parts Online donne le même numéro comme `Radiator Support Splash Shield / Under Cover`, position avant, avec restriction `without N, Korea built`. Hyundai Wholesale Direct emploie également les noms `Under Cover` / `Panel Assembly Under Cover` et position `Front`.
+
+Le catalogue moteur distinct donne `21510-2J150` comme `Oil Pan` pour le 2.0L à partir du 4 décembre 2024. Les deux références sont des lignes de catalogue différentes. Cela renforce l'identification documentaire de 29110-AA000 comme cache inférieur avant, mais ne démontre pas qu'il s'agit du sump guard supposé par le proxy, qu'une protection de carter distincte existe, ou que cette pièce est montée sur le véhicule exact. La restriction Korea-built et l'absence de VIN/build confirmé sont conservées. Voir `docs/project/research/elantra-front-under-cover-catalog-crosscheck-v1.md`.

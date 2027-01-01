@@ -598,3 +598,10 @@ Pour le silencieux arrière, `28710-AA600` est décrit par HyundaiPartsDeal comm
 Le même catalogue 2.0L sans turbo liste `28793-AA000` comme écran thermique central et `28795-AA000` comme écran thermique arrière. Ces mentions enrichissent la provenance mais ne sont pas des plans dimensionnés ou des preuves de montage. Les ajouts sont inscrits dans `supplemental_catalog_evidence` du registre, séparés des candidats d'origine et des références visuelles. Aucune géométrie ni mesure n'en découle.
 
 Sources et limites détaillées : `docs/project/research/elantra-exhaust-variant-catalog-crosscheck-v1.md`. VEH-02 reste PARTIAL ; VEH-001/002 restent MISSING ; VEH-04, ROB-02 et MOB-01 restent BLOCKED.
+
+
+## 28. Complément documentaire — nomenclature du cache inférieur avant (1 janvier 2027)
+
+Le numéro `29110-AA000` apparaît comme `Panel Assy-Under Cover` pour une variante 2.0L NU PE / DOHC-MPI dans un catalogue 2025 Elantra Gas, et comme `Radiator Support Splash Shield / Under Cover` de position avant dans une route filtrée Elantra SE 2.0L avec restriction Korea-built. Le carter moteur lui-même est une ligne distincte (`21510-2J150`, `Oil Pan`, 2.0L à partir du 4 décembre 2024). Voir `docs/project/research/elantra-front-under-cover-catalog-crosscheck-v1.md`.
+
+Cette clarification de nomenclature n'ajoute aucune enveloppe ni cote à la scène. Elle ne permet pas d'associer le panneau 29110-AA000 au proxy `front_engine_sump_guard`, ne confirme pas son montage sur le VIN/build candidat et ne prouve aucune protection distincte du carter d'huile. Aucune donnée géométrique, matériau, épaisseur, charge, interface ou jeu physique n'est ajouté ; `VEH-04`, `ROB-02` et `MOB-01` restent `BLOCKED`.

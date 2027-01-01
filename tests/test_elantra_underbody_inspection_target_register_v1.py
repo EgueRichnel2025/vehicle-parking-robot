@@ -179,6 +179,20 @@ def test_related_under_cover_reference_is_not_promoted_to_sump_guard_identity():
     assert related["exact_build_fitment_confirmed"] is False
     assert related["geometry_authority"] == "NONE"
     assert "not identified as an oil-sump guard" in related["limitations"]
+    cross_checks = related["catalog_cross_checks"]
+    assert len(cross_checks) == 2
+    assert {item["part_number"] for item in cross_checks} == {"29110-AA000"}
+    engine_catalog = next(item for item in cross_checks if "HyundaiPartsDeal" in item["source_name"])
+    assert engine_catalog["catalog_name"] == "Panel Assy-Under Cover"
+    assert "2.0L - NU PE / DOHC - MPI" in engine_catalog["fitment_statement"]
+    assert engine_catalog["source_url"].startswith("https://")
+    assert "VIN-specific" in engine_catalog["limitations"]
+    oil_pan = related["distinguishing_part_reference"]
+    assert oil_pan["part_number"] == "21510-2J150"
+    assert oil_pan["catalog_name"] == "Oil Pan"
+    assert "does not establish" in oil_pan["interpretation"]
+    assert target["oem_part_candidates"] == []
+    assert data["summary"]["targets_without_oem_part_candidate"] == ["front_engine_sump_guard"]
 
 
 def test_external_visual_references_do_not_count_as_inspection_photos():
