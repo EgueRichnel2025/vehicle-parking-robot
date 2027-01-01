@@ -227,6 +227,40 @@ RELATED_PART_REFERENCE_CATALOG = {
                 ),
             },
         },
+        {
+            "part_number": "21591-2J000",
+            "catalog_name": "Protector",
+            "catalog_code": "21097",
+            "reference_status": "RELATED_CATALOG_PROTECTOR_ROLE_UNRESOLVED",
+            "fitment_statement": (
+                "2025 Elantra Gas / Belt Cover & Oil Pan listing: 2.0L - NU PE / DOHC - MPI / CVT 2WD."
+            ),
+            "source_url": (
+                "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/"
+                "engine/belt_cover_oil_pan.html"
+            ),
+            "part_detail_url": "https://www.hyundaipartsdeal.com/genuine/hyundai-protector~21591-2j000.html",
+            "part_detail_fitment": "2021-2026 Hyundai Elantra, DOHC - MPI; vehicle selection required to confirm exact fit.",
+            "catalog_group_context": "Belt Cover & Oil Pan; four diagrams are listed, including 2.0L - NU PE variants.",
+            "contrast_part_reference": {
+                "part_number": "21591-2M800",
+                "catalog_name": "Protector",
+                "fitment_statement": "1.6L GAMMA II / DOHC - TCI/GDI / DCT 7-speed 2WD in the same 2025 catalog family.",
+            },
+            "candidate_target_relation": (
+                "Potentially relevant to front_engine_sump_guard, but the catalog's generic Protector label "
+                "does not identify the protected component or establish that it is an oil-pan guard."
+            ),
+            "exact_build_fitment_confirmed": False,
+            "geometry_authority": "NONE",
+            "limitations": (
+                "Secondary dealer-catalog evidence only. The part appears in the Belt Cover & Oil Pan group "
+                "and is filtered to the 2.0L NU PE / DOHC-MPI / CVT 2WD option; the part detail page lists "
+                "2021-2026 Elantra DOHC-MPI but requests vehicle selection to confirm fit. No explicit location, "
+                "protected component, dimensions, mounting points, material, installed status, or exact VIN/build "
+                "applicability is supplied. Keep as a related lead, not a confirmed sump-guard identity."
+            ),
+        },
     ],
 }
 

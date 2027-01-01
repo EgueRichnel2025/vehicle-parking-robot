@@ -172,9 +172,9 @@ def test_related_under_cover_reference_is_not_promoted_to_sump_guard_identity():
     data = register()
     target = next(t for t in data["targets"] if t["target_id"] == "front_engine_sump_guard")
     assert target["oem_part_candidates"] == []
-    assert len(target["related_catalog_references"]) == 1
-    related = target["related_catalog_references"][0]
-    assert related["part_number"] == "29110-AA000"
+    assert len(target["related_catalog_references"]) == 2
+    related_by_part = {item["part_number"]: item for item in target["related_catalog_references"]}
+    related = related_by_part["29110-AA000"]
     assert related["reference_status"] == "RELATED_CATALOG_REFERENCE_NOT_EQUIVALENT_IDENTITY_UNCONFIRMED"
     assert related["exact_build_fitment_confirmed"] is False
     assert related["geometry_authority"] == "NONE"
@@ -191,8 +191,20 @@ def test_related_under_cover_reference_is_not_promoted_to_sump_guard_identity():
     assert oil_pan["part_number"] == "21510-2J150"
     assert oil_pan["catalog_name"] == "Oil Pan"
     assert "does not establish" in oil_pan["interpretation"]
+    protector = related_by_part["21591-2J000"]
+    assert protector["catalog_name"] == "Protector"
+    assert protector["catalog_code"] == "21097"
+    assert protector["reference_status"] == "RELATED_CATALOG_PROTECTOR_ROLE_UNRESOLVED"
+    assert "2.0L - NU PE / DOHC - MPI / CVT 2WD" in protector["fitment_statement"]
+    assert protector["part_detail_url"].startswith("https://")
+    assert "2021-2026 Hyundai Elantra" in protector["part_detail_fitment"]
+    assert protector["contrast_part_reference"]["part_number"] == "21591-2M800"
+    assert "does not identify the protected component" in protector["candidate_target_relation"]
+    assert protector["exact_build_fitment_confirmed"] is False
+    assert protector["geometry_authority"] == "NONE"
     assert target["oem_part_candidates"] == []
     assert data["summary"]["targets_without_oem_part_candidate"] == ["front_engine_sump_guard"]
+    assert data["summary"]["targets_with_related_catalog_reference_only"] == ["front_engine_sump_guard"]
 
 
 def test_external_visual_references_do_not_count_as_inspection_photos():
