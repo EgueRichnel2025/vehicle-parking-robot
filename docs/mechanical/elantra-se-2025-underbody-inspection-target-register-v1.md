@@ -61,3 +61,10 @@ Le rapport source affirme lui-même que les empreintes et sections des composant
 - ROB-02 et MOB-01 restent BLOCKED.
 
 Aucun chiffre de géométrie, matière, charge, capacité d'appui ou dégagement physique n'est ajouté. Aucun contact robot-véhicule, levage chargé, fabrication ou exploitation n'est autorisé par ce registre.
+
+
+## 28. Complément — distinction entre cache inférieur avant et carter d'huile (1 janvier 2027)
+
+Le recoupement de catalogues décrit dans `docs/project/research/elantra-front-under-cover-catalog-crosscheck-v1.md` confirme la nomenclature `29110-AA000` comme `Panel Assy-Under Cover` pour une option 2.0L NU PE / DOHC-MPI dans le catalogue 2025 Elantra Gas ; la route SE 2.0L le décrit aussi comme un `Radiator Support Splash Shield / Under Cover` avant, avec restriction Korea-built. La fiche de référence reste liée à `front_engine_sump_guard` sous `related_catalog_references` uniquement.
+
+Le numéro distinct `21510-2J150` est catalogué comme `Oil Pan` pour une application 2.0L à partir du 4 décembre 2024. Cette distinction ne prouve ni un sump guard autonome, ni le montage de 29110-AA000 sur le véhicule candidat. En conséquence, 29110-AA000 n'est pas promu dans `oem_part_candidates`, `front_engine_sump_guard` demeure la seule cible sans candidat OEM, et les 25 cibles restent `NOT_INSPECTED`, sans mesures ni autorité géométrique. `VEH-02` reste `PARTIAL`; `VEH-001/002` restent `MISSING`; `VEH-04`, `ROB-02` et `MOB-01` restent `BLOCKED`.
