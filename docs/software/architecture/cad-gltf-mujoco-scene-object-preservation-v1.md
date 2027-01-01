@@ -17,6 +17,8 @@ L'inventaire fusionné précédent démontrait l'import de chaque export glTF/GL
 
 L'audit de l'ensemble courant a relié **2 354 acteurs à 2 354 nœuds/maillages sources dans les 24 exports**, sans acteur orphelin ni source modifiée. Les données de chaque objet retiennent aussi la matrice de l'acteur, ses bornes, la couleur d'affichage VTK et les références `baseColorFactor` disponibles dans glTF.
 
+Le générateur `simulation/experiments/scenes/audit_cad_gltf_scene_actor_catalog_v1.py` écrit le catalogue source complet dans `simulation/results/cad_gltf_scene_actor_catalog_v1/cad_gltf_scene_actor_catalog_v1.json` (5,6 Mo à cette révision). Le manifeste contient 2 354 enregistrements, les 24 hashes sources, 2 354 références primitives et 2 354 références matériaux. Les primitives `LINES` ont `source_primitive_modes=[1]`, un `line_count` et zéro `polygon_count` : leur type n'est pas remplacé par un faux nombre de triangles.
+
 ## Compilation multi-objets MuJoCo
 
 `simulation/experiments/scenes/audit_cad_gltf_mujoco_scene_objects_v1.py` crée pour chaque acteur un STL dérivé temporaire, un asset `<mesh>`, un `<geom>` et un body fixe nommés. La géométrie de l'objet est convertie dans le repère du projet avant la compilation :
