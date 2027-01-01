@@ -52,11 +52,21 @@ def entity_record(entity_type, record_id, method):
             "input_evidence_refs": [f"inputs/{record_id}.json"],
         })
 
+    if entity_type == "vehicle":
+        entity_build_id = "VEHICLE-BUILD-001"
+        configuration_revision = "VEH-REV-A"
+    elif entity_type == "robot_system":
+        entity_build_id = "ROBOT-ASSEMBLY-001"
+        configuration_revision = "ROBOT-REV-A"
+    else:
+        entity_build_id = f"BUILD-{record_id}"
+        configuration_revision = "REV-A"
+
     return {
         "record_id": record_id,
         "entity_type": entity_type,
-        "entity_build_or_assembly_id": f"BUILD-{record_id}",
-        "configuration_revision": "REV-A",
+        "entity_build_or_assembly_id": entity_build_id,
+        "configuration_revision": configuration_revision,
         "load_state_ref": f"load-states/{record_id}.json",
         "configuration_evidence_ref": f"configurations/{record_id}.pdf",
         "reference_frame": {
@@ -357,3 +367,23 @@ def test_duplicate_required_entity_types_are_rejected():
     result = MODULE.validate(data)
     assert result["status"] == "INCOMPLETE"
     assert any("required_entity_types" in issue for issue in result["issues"])
+
+
+def test_vehicle_record_must_match_study_build_and_revision():
+    data = complete_record()
+    data["records"][0]["entity_build_or_assembly_id"] = "OTHER-VEHICLE"
+    data["records"][0]["configuration_revision"] = "OTHER-REV"
+    result = MODULE.validate(data)
+    assert result["status"] == "INCOMPLETE"
+    assert any("does not match study vehicle build" in issue for issue in result["issues"])
+    assert any("does not match study vehicle revision" in issue for issue in result["issues"])
+
+
+def test_robot_record_must_match_study_assembly_and_revision():
+    data = complete_record()
+    data["records"][1]["entity_build_or_assembly_id"] = "OTHER-ROBOT"
+    data["records"][1]["configuration_revision"] = "OTHER-REV"
+    result = MODULE.validate(data)
+    assert result["status"] == "INCOMPLETE"
+    assert any("does not match study robot assembly" in issue for issue in result["issues"])
+    assert any("does not match study robot revision" in issue for issue in result["issues"])

@@ -124,7 +124,9 @@ def validate_component(component: object, prefix: str, frame_id: str, issues: li
             issues.append(f"{prefix}.{field}: nonnegative finite uncertainty required")
 
 
-def validate_record(record: object, index: int, issues: list[str]) -> tuple[str | None, bool]:
+def validate_record(
+    record: object, index: int, study_context: dict, issues: list[str]
+) -> tuple[str | None, bool]:
     prefix = f"records[{index}]"
     if not isinstance(record, dict):
         issues.append(f"{prefix}: object required")
@@ -144,6 +146,20 @@ def validate_record(record: object, index: int, issues: list[str]) -> tuple[str 
     ):
         if not nonempty(record.get(field)):
             issues.append(f"{prefix}.{field}: required")
+    if entity_type == "vehicle":
+        if record.get("entity_build_or_assembly_id") != study_context.get("vehicle_build_id"):
+            issues.append(f"{prefix}.entity_build_or_assembly_id: does not match study vehicle build")
+        if record.get("configuration_revision") != study_context.get(
+            "vehicle_configuration_revision"
+        ):
+            issues.append(f"{prefix}.configuration_revision: does not match study vehicle revision")
+    elif entity_type == "robot_system":
+        if record.get("entity_build_or_assembly_id") != study_context.get("robot_assembly_id"):
+            issues.append(f"{prefix}.entity_build_or_assembly_id: does not match study robot assembly")
+        if record.get("configuration_revision") != study_context.get(
+            "robot_assembly_revision"
+        ):
+            issues.append(f"{prefix}.configuration_revision: does not match study robot revision")
 
     frame = record.get("reference_frame")
     if not isinstance(frame, dict):
@@ -367,7 +383,7 @@ def validate(data: object) -> dict:
     seen_entity_types: set[str] = set()
     accepted_record_count = 0
     for index, record in enumerate(records):
-        entity_type, accepted = validate_record(record, index, issues)
+        entity_type, accepted = validate_record(record, index, study_context, issues)
         if entity_type is not None:
             seen_entity_types.add(entity_type)
         if accepted:
