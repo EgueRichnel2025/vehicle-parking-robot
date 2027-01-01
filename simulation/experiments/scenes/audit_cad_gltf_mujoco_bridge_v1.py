@@ -35,7 +35,11 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def import_gltf_scene(source: Path) -> tuple[vtk.vtkAppendPolyData, dict[str, Any]]:
+def import_gltf_scene(
+    source: Path,
+    *,
+    world_transform_matrix_column_major: list[float] | None = None,
+) -> tuple[Any, dict[str, Any]]:
     renderer = vtk.vtkRenderer()
     window = vtk.vtkRenderWindow()
     window.SetOffScreenRendering(1)
@@ -71,16 +75,38 @@ def import_gltf_scene(source: Path) -> tuple[vtk.vtkAppendPolyData, dict[str, An
         point_count += poly.GetNumberOfPoints()
         cell_count += poly.GetNumberOfCells()
     append.Update()
-    bounds = tuple(float(v) for v in append.GetOutput().GetBounds())
+    native_bounds = tuple(float(v) for v in append.GetOutput().GetBounds())
+    geometry = append
+    if world_transform_matrix_column_major is not None:
+        if len(world_transform_matrix_column_major) != 16:
+            raise ValueError("world transform must contain a 4x4 column-major matrix")
+        matrix = vtk.vtkMatrix4x4()
+        for row in range(4):
+            for column in range(4):
+                matrix.SetElement(row, column, float(world_transform_matrix_column_major[column * 4 + row]))
+        transform = vtk.vtkTransform()
+        transform.SetMatrix(matrix)
+        transform_filter = vtk.vtkTransformPolyDataFilter()
+        transform_filter.SetTransform(transform)
+        transform_filter.SetInputConnection(append.GetOutputPort())
+        transform_filter.Update()
+        transformed_append = vtk.vtkAppendPolyData()
+        transformed_append.AddInputData(transform_filter.GetOutput())
+        transformed_append.Update()
+        geometry = transformed_append
+    bounds = tuple(float(v) for v in geometry.GetOutput().GetBounds())
     window.Finalize()
     if actor_count == 0 or cell_count == 0:
         raise ValueError(f"glTF contains no importable triangle actors: {source}")
-    return append, {
+    dimensions = [bounds[1]-bounds[0], bounds[3]-bounds[2], bounds[5]-bounds[4]]
+    return geometry, {
         "actor_count": actor_count,
         "point_count_before_merge": point_count,
         "cell_count_before_merge": cell_count,
-        "scene_bounds_source_units": list(bounds),
-        "scene_dimensions_source_units": [bounds[1]-bounds[0], bounds[3]-bounds[2], bounds[5]-bounds[4]],
+        "scene_bounds_source_units": list(native_bounds),
+        "scene_dimensions_source_units": [native_bounds[1]-native_bounds[0], native_bounds[3]-native_bounds[2], native_bounds[5]-native_bounds[4]],
+        "scene_bounds_after_policy_transform": list(bounds),
+        "scene_dimensions_after_policy_transform": dimensions,
     }
 
 
