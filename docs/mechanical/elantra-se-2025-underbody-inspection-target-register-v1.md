@@ -80,3 +80,10 @@ Le libellé est uniquement `Protector` ; aucune des pages consultées ne donne l
 ## 30. Complément — revue du diagramme éclaté du Protector 21591-2J000 (1 janvier 2027)
 
 La fiche catalogue du `21591-2J000` présente le repère `21097` comme élément distinct dans le même panneau éclaté que le carter d'huile `21510`. Cette illustration renforce le lien documentaire avec le groupe `Belt Cover & Oil Pan`, mais ne décrit ni le point de montage, ni l'organe protégé, ni une équivalence avec `front_engine_sump_guard`. Elle n'est pas cotée et n'a aucune autorité géométrique. Le registre conserve le lien et le repère uniquement, sans copier l'image, sans usage métrique et sans redistribution. `21591-2J000` reste `RELATED_CATALOG_PROTECTOR_ROLE_UNRESOLVED`. Les 25 cibles restent `NOT_INSPECTED`; `VEH-02` reste `PARTIAL`; `VEH-001/002` restent `MISSING`; `VEH-04`, `ROB-02` et `MOB-01` restent `BLOCKED`. Voir `docs/project/research/elantra-protector-exploded-diagram-review-v1.md`.
+
+
+## 31. Complément — observation détaillée du dessin 21097 / 21591-2J000 (1 janvier 2027)
+
+La revue du rendu complet du catalogue montre `21097` comme repère d'un composant distinct dessiné près de l'ensemble carter d'huile `21510` dans le même panneau éclaté. Les libellés `1140EM` et `1140FX` apparaissent également dans cette vue, mais aucune relation de fixation directe avec le Protector n'est établie. Les catalogues 2022 et 2023 Elantra US Alabama made listent aussi `21591-2J000` sous `Protector` / `21097`, ce qui renforce la continuité de nomenclature sans prouver le build ou l'installation du véhicule 2025 étudié.
+
+Le repère reste `RELATED_CATALOG_PROTECTOR_ROLE_UNRESOLVED` : organe protégé et fonction exacte non résolus. Aucune image n'est copiée ; aucune cote, géométrie, matière, charge ou fixation n'est extraite. Les 25 cibles restent `NOT_INSPECTED` avec `geometry_authority=NONE`; `VEH-02` reste `PARTIAL`; `VEH-001/002` restent `MISSING`; `VEH-04`, `ROB-02` et `MOB-01` restent `BLOCKED`. Voir `docs/project/research/elantra-protector-diagram-detail-review-v1.md`.

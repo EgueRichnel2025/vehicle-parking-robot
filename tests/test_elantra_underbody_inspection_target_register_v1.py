@@ -205,6 +205,15 @@ def test_related_under_cover_reference_is_not_promoted_to_sump_guard_identity():
     assert diagram["diagram_image_url"].startswith("https://")
     assert "21510 engine oil-pan assembly" in diagram["depicted_context"]
     assert diagram["visual_review_status"] == "REVIEWED_AS_EXPLODED_DIAGRAM_ONLY"
+    visual = diagram["detailed_visual_observations"]
+    assert "separate small component symbol" in visual["callout_21097_rendering"]
+    assert "21510" in visual["oil_pan_callout"]
+    assert visual["other_visible_hardware_callouts"] == ["1140EM", "1140FX"]
+    assert "no specific" in visual["hardware_relationship"]
+    assert visual["spatial_relationship_status"] == "SAME_EXPLODED_PANEL_ONLY_NO_INSTALLED_POSITION_INFERRED"
+    assert visual["protected_component_status"] == "UNRESOLVED"
+    assert visual["part_function_status"] == "UNRESOLVED"
+    assert visual["visual_source_is_installed_photograph"] is False
     assert diagram["repository_copy_created"] is False
     assert diagram["public_redistribution"] == "NOT_CLEARED"
     assert diagram["metric_use"] is False

@@ -37,3 +37,8 @@ La recherche renforce l'intérêt de vérifier cette pièce dans un EPC/Shop Man
 ## 5. Décision d'ingénierie
 
 Aucune géométrie, coordonnée, dimension, matériau, épaisseur, charge, attache, surface de contact ou jeu n'est ajoutée. Les 25 cibles restent `NOT_INSPECTED`, avec `geometry_authority=NONE`; `VEH-02` reste `PARTIAL`; `VEH-001/002` restent `MISSING`; `VEH-04`, `ROB-02` et `MOB-01` restent `BLOCKED`.
+
+
+## 6. Revue visuelle détaillée du repère 21097
+
+L'ouverture directe de l'illustration confirme que `21510` étiquette l'ensemble carter d'huile et que `21097` pointe vers un composant distinct dessiné à proximité dans le même panneau éclaté. Les callouts `1140EM` et `1140FX` sont également visibles dans cette vue ; aucune relation de fixation directe entre ces vis et le Protector n'est affirmée. La disposition d'un diagramme éclaté ne donne pas l'emplacement assemblé. Les pages secondaires Elantra US Alabama made 2022 et 2023 conservent par ailleurs le numéro `21591-2J000` sous `Protector` / PNC `21097`, sans établir la finition/VIN 2025. Détails : `docs/project/research/elantra-protector-diagram-detail-review-v1.md`.
