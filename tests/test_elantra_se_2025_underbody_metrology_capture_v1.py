@@ -210,3 +210,53 @@ def test_oem_controlled_projected_dimension_also_requires_endpoint_pair():
     report = MODULE.validate_record(record)
     assert report["status"] == "INCOMPLETE"
     assert any("two distinct endpoint references" in issue for issue in report["issues"])
+
+
+
+def test_reviewed_not_applicable_feature_is_explicit_but_not_a_measurement():
+    record = complete_record()
+    feature = MODULE.feature_template()
+    feature.update({
+        "feature_id": "NA-01", "description": "synthetic not-applicable item",
+        "feature_kind": "scalar", "dimension_type": "not_applicable",
+        "capture_status": "not_applicable",
+        "exception_reason": "not relevant to this synthetic fixture",
+        "not_applicable_reviewed_by": "TEST-REVIEWER",
+        "not_applicable_reviewed_on": "2026-12-31",
+    })
+    record["components"][0]["features"] = [feature]
+    report = MODULE.validate_record(record)
+    assert report["status"] == "CAPTURE_COMPLETE_PENDING_INDEPENDENT_REVIEW"
+    assert report["not_applicable_feature_count"] == 1
+    assert report["incomplete_feature_count"] == 0
+    assert report["measured_feature_count"] == 0
+
+
+def test_not_applicable_feature_cannot_contain_a_numeric_value():
+    record = complete_record()
+    feature = MODULE.feature_template()
+    feature.update({
+        "feature_id": "NA-02", "description": "synthetic not-applicable item",
+        "feature_kind": "scalar", "dimension_type": "not_applicable",
+        "capture_status": "not_applicable",
+        "readings": [1.0, 1.0, 1.0],
+        "exception_reason": "not relevant to this synthetic fixture",
+        "not_applicable_reviewed_by": "TEST-REVIEWER",
+        "not_applicable_reviewed_on": "2026-12-31",
+    })
+    record["components"][0]["features"] = [feature]
+    report = MODULE.validate_record(record)
+    assert report["status"] == "INCOMPLETE"
+    assert any("must not carry numeric readings" in issue for issue in report["issues"])
+
+
+def test_photo_only_feature_is_not_counted_complete_in_component_summary():
+    record = complete_record()
+    feature = record["components"][0]["features"][0]
+    feature["capture_status"] = "photo_identification_only"
+    feature["readings"] = []
+    feature["exception_reason"] = "identity only"
+    report = MODULE.validate_record(record)
+    assert report["status"] == "INCOMPLETE"
+    assert report["component_summaries"][0]["complete_feature_count"] == 0
+    assert report["component_summaries"][0]["complete_pending_review"] is False

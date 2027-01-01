@@ -220,6 +220,8 @@ def validate_feature(feature: Any, label: str, issues: list[str]) -> bool:
     elif status == "oem_controlled_dimension":
         if kind != "scalar" or not _finite(feature.get("readings")):
             issues.append(f"{label}: OEM-controlled dimension requires one scalar reading")
+        if dimension_type in {"coordinate", "profile", "not_applicable"}:
+            issues.append(f"{label}.dimension_type: OEM scalar requires a scalar dimension type")
         if dimension_type in {"actual_linear", "projected"}:
             endpoints = feature.get("endpoint_refs")
             if not _string_list(endpoints, minimum=2) or len(endpoints) != 2:
@@ -238,6 +240,10 @@ def validate_feature(feature: Any, label: str, issues: list[str]) -> bool:
         for key in ("exception_reason", "not_applicable_reviewed_by"):
             if not _nonempty(feature.get(key)):
                 issues.append(f"{label}.{key}: required for not_applicable")
+        if dimension_type != "not_applicable":
+            issues.append(f"{label}.dimension_type: not_applicable status requires not_applicable type")
+        if feature.get("readings") not in (None, []):
+            issues.append(f"{label}.readings: not_applicable feature must not carry numeric readings")
         if not _iso_date(feature.get("not_applicable_reviewed_on")):
             issues.append(f"{label}.not_applicable_reviewed_on: valid YYYY-MM-DD date required")
     else:
@@ -253,7 +259,10 @@ def validate_feature(feature: Any, label: str, issues: list[str]) -> bool:
         if status == "model_proxy_only" and not _string_list(feature.get("evidence_refs")):
             issues.append(f"{label}.evidence_refs: model proxy requires a model/source reference")
 
-    return len(issues) == start
+    valid = len(issues) == start
+    if status in {"photo_identification_only", "model_proxy_only", "unknown_not_accessible", "not_measured"}:
+        return False
+    return valid
 
 
 def validate_record(record: dict[str, Any]) -> dict[str, Any]:
@@ -317,6 +326,7 @@ def validate_record(record: dict[str, Any]) -> dict[str, Any]:
     measured_features = 0
     oem_features = 0
     incomplete_features = 0
+    not_applicable_features = 0
     component_summaries: list[dict[str, Any]] = []
     for ci, component in enumerate(components):
         label = f"components[{ci}]"
@@ -353,6 +363,8 @@ def validate_record(record: dict[str, Any]) -> dict[str, Any]:
                     measured_features += 1
                 elif feature.get("capture_status") == "oem_controlled_dimension":
                     oem_features += 1
+                elif feature.get("capture_status") == "not_applicable":
+                    not_applicable_features += 1
                 else:
                     incomplete_features += 1
             if ok and len(issues) == before:
@@ -384,6 +396,7 @@ def validate_record(record: dict[str, Any]) -> dict[str, Any]:
         "feature_count": total_features,
         "measured_feature_count": measured_features,
         "oem_controlled_feature_count": oem_features,
+        "not_applicable_feature_count": not_applicable_features,
         "incomplete_feature_count": incomplete_features,
         "component_summaries": component_summaries,
         "issues": issues,
@@ -421,7 +434,8 @@ def main() -> int:
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({key: report[key] for key in (
         "status", "component_count", "feature_count", "measured_feature_count",
-        "oem_controlled_feature_count", "incomplete_feature_count", "physical_acceptance",
+        "oem_controlled_feature_count", "not_applicable_feature_count",
+        "incomplete_feature_count", "physical_acceptance",
     )}, indent=2, ensure_ascii=False))
     if args.require_complete and report["status"] != "CAPTURE_COMPLETE_PENDING_INDEPENDENT_REVIEW":
         return 2
