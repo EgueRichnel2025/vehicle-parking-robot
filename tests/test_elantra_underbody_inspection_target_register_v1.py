@@ -102,6 +102,36 @@ def test_located_source_references_keep_fitment_and_geometry_authority_unresolve
     assert source["geometry_authority"] == "NONE"
 
 
+def test_rear_torsion_beam_se_configuration_is_confirmed_without_geometry_authority():
+    data = register()
+    target = next(t for t in data["targets"] if t["target_id"] == "rear_torsion_beam")
+    refs = {r["reference_id"]: r for r in target["vehicle_configuration_references"]}
+
+    manufacturer = refs["hyundai_usa_2025_elantra_se_trim_specification"]
+    assert manufacturer["source_type"] == "official_manufacturer_trim_specification"
+    assert manufacturer["trim_column_order"] == [
+        "SE", "SEL Sport", "SEL Convenience", "Limited", "N Line"
+    ]
+    assert manufacturer["se_configuration"]["rear_suspension"] == "COUPLED_TORSION_BEAM_AXLE"
+    assert manufacturer["se_configuration"]["multi_link_rear_suspension"] == "NOT_AVAILABLE"
+    assert manufacturer["se_configuration"]["engine_displacement_l"] == 2.0
+    assert manufacturer["se_configuration"]["fuel_system"] == "MPI"
+    assert manufacturer["se_configuration"]["transmission"] == "IVT"
+    assert manufacturer["exact_vin_build_fitment_confirmed"] is False
+    assert manufacturer["geometry_authority"] == "NONE"
+
+    catalog = refs["2025_se_filtered_catalog_torsion_axle_candidate"]
+    assert catalog["part_number"] == "55101-AAHY0"
+    assert "2025 Hyundai Elantra SE 2.0L L4 Gas" in catalog["vehicle_scope"]
+    assert "torsion axle" in catalog["supports"].lower()
+    assert catalog["exact_vin_build_fitment_confirmed"] is False
+    assert catalog["geometry_authority"] == "NONE"
+
+    assert target["inspection_status"] == "NOT_INSPECTED"
+    assert target["geometry_authority"] == "NONE"
+    assert target["numeric_measurements"] == []
+
+
 def test_service_manual_mirror_does_not_become_oem_geometry_authority():
     data = register()
     target = next(t for t in data["targets"] if t["target_id"] == "front_engine_sump_guard")
