@@ -67,7 +67,7 @@ Le tableau « Tires and Wheels » (page imprimée 10-6) inclut la dimension 195/
 
 La page Hyundai USA de comparaison de gamme affiche cependant une longueur de 184,1 pouces (environ 4 676 mm), une largeur de 71,9 pouces (environ 1 826 mm), une hauteur de 55,7 pouces (environ 1 415 mm), un empattement de 107,1 pouces (2 720 mm) et une garde au sol minimale de 5,5 pouces (environ 139,7 mm). Elle affiche pour les roues de 15 pouces des voies de 62,7 / 63,1 pouces.
 
-**Conflit à résoudre :** la longueur 4 676 mm du site Hyundai USA ne correspond pas aux 4 710 mm du manuel propriétaire. La largeur diffère également de 1 mm après conversion/arrondi. Les valeurs de voie arrière diffèrent légèrement selon l'arrondi impérial ou la valeur métrique du manuel. Ne pas verrouiller la longueur globale avant de confirmer le marché et la finition exacts.
+**Résolution pour le véhicule de travail :** retenir la fiche officielle Hyundai USA spécifique à l'Elantra SE 2025 (États-Unis) : 184,1 in, soit 4 676,14 mm et **4 676 mm** arrondis au millimètre. La valeur de 4 710 mm du manuel propriétaire général reste archivée comme donnée documentaire d'un manuel couvrant plusieurs configurations ; elle ne remplace pas la valeur de la fiche SE spécifique. La largeur de 1 mm et l'écart de voie arrière d'environ 1 mm relèvent des conversions/arrondis entre affichages impériaux et métriques ; conserver les valeurs sources et leur provenance plutôt que les fusionner.
 
 Sources :
 - Manuel propriétaire 2025 : https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2025-elantra.pdf
@@ -78,7 +78,7 @@ Sources :
 - Empattement : 2 720 mm, cohérent dans les deux sources.
 - Voie avant : 1 593 mm pour la monte 15 pouces.
 - Voie arrière : 1 604 mm selon le tableau métrique du manuel ; à vérifier avec une donnée non arrondie.
-- Longueur hors tout : afficher les deux valeurs, 4 676 mm et 4 710 mm, jusqu'à résolution.
+- Longueur hors tout du véhicule de travail SE USA : **4 676 mm**, source prioritaire = fiche officielle Hyundai USA spécifique à la finition SE 2025. Conserver 4 710 mm uniquement comme valeur du manuel général non retenue pour ce paramètre.
 - Garde au sol : environ 140 mm minimale, sans la traiter comme un couloir continu.
 
 ## Clarification retenue pour le véhicule de travail SE (États-Unis)

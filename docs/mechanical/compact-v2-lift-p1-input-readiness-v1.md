@@ -30,7 +30,7 @@ Les 17 cotes déjà couvertes par le formulaire ne sont pas redéfinies ici. Il 
 
 ## 3. Identité du véhicule et masse
 
-Le registre de spécification décrit encore l'Elantra SE 2025 USA comme candidat de travail provisoire. Il conserve une plage de masse de **1 236 à 1 301 kg pour la gamme**, mais indique explicitement que la masse exacte de la finition SE est à confirmer. Il conserve aussi le différend de longueur 4 676 / 4 710 mm entre la page de finition et le manuel général. Aucun GVWR ou état de masse maximale chargé, aucune pesée d'essieu ou de roue et aucune position de centre de gravité ne sont enregistrés dans les sources examinées.
+Le registre de spécification conserve l'Elantra SE 2025 USA comme candidat de travail provisoire. Pour la longueur, la décision documentaire est prise : la fiche officielle Hyundai USA spécifique à la finition SE donne 184,1 in, soit 4 676,14 mm ; le modèle de travail retient **4 676 mm**. Les 4 710 mm du manuel propriétaire général sont conservés comme référence secondaire non retenue pour cette finition. La plage de masse de **1 236 à 1 301 kg** concerne la gamme ; la masse exacte de la SE identifiée reste à confirmer. Aucun GVWR ou état de masse maximale chargée, aucune pesée d'essieu ou de roue et aucune position de centre de gravité ne sont enregistrés dans les sources examinées.
 
 La plage de masse de gamme ne doit pas être traitée comme la masse exacte de l'Elantra SE choisie. La masse à vide et la masse en état d'exploitation chargé sont deux données différentes : l'une ne peut pas remplacer l'autre.
 
@@ -85,7 +85,7 @@ Sources utilisées :
 - `cad/reports/robot/front_arm_v5_mechanical_readiness_gate_v1.json`
 - `cad/reports/robot/wheel_lift_mechanism_sizing_v1.json`
 - `cad/reports/robot/wheel_lift_mechanism_report_v1.json`
-- `docs/project/specifications/vehicle-reference-parameters.md`
+- `docs/project/specifications/vehicle-reference-parameters.md` — décision de longueur fondée sur la fiche SE officielle Hyundai USA (4 676 mm).
 - `docs/project/research/reference-vehicle-study.md`
 
 Sortie : `simulation/results/compact_v2_lift_p1_input_readiness_v1.json`.
