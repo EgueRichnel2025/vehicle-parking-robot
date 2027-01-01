@@ -28,6 +28,8 @@ Le registre reprend exactement les 2 270 identités de cad_gltf_semantic_review_
 
 reviewer_id identifie la personne ou l'équipe responsable ; reviewed_at_utc doit être une date ISO 8601 avec fuseau UTC (Z ou +00:00). Les références de source et de dimensions doivent pointer vers un document, un fichier ou une URL consultable ; source_revision doit permettre d'identifier l'édition utilisée. review_notes explique notamment les cas bloqués et les valeurs déclarées non applicables.
 
+Les références suivent un format de localisation contrôlé : chemin relatif au dépôt (sans segment de traversée, chemin absolu ni antislash), éventuellement avec fragment de page, ou URL HTTP(S) avec hôte valide. Les schémas actifs tels que javascript:, les URL file:, les identifiants contenant des espaces et les URL avec identifiants utilisateur/mot de passe sont rejetés. Ce contrôle vérifie uniquement la syntaxe et la forme du localisateur : il ne télécharge pas la ressource, ne garantit pas que le fichier existe, que l'URL est accessible, que le document est authentique, ni que son contenu est primaire ou applicable. Ces conclusions restent à la charge du relecteur et doivent être justifiées par source_revision et review_notes. L'audit distingue les références présentes, les localisateurs syntaxiquement valides et les références invalides.
+
 ## Règles de validation
 
 - NOT_REVIEWED est l'état initial ; les champs restent conservateurs et les références de preuve restent vides.
