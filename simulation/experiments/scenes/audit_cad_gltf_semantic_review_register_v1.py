@@ -50,10 +50,16 @@ def _check_source_queue(headers: list[str], rows: list[dict[str, str]]) -> None:
     missing = sorted(set(BASE_REQUIRED_FIELDS) - set(headers))
     if missing:
         raise ValueError(f"Semantic review source queue misses required columns: {missing}")
-    missing_rows = [index for index, row in enumerate(rows, start=2)
-                    if any(row.get(field) in (None, "") for field in BASE_REQUIRED_FIELDS)]
+    missing_rows = [
+        index
+        for index, row in enumerate(rows, start=2)
+        if any(row.get(field) in (None, "") for field in BASE_REQUIRED_FIELDS)
+    ]
     if missing_rows:
-        raise ValueError(f"Semantic review source queue has incomplete base rows: {missing_rows[:10]}")
+        raise ValueError(
+            "Semantic review source queue has incomplete base rows: "
+            f"{missing_rows[:10]}"
+        )
     for index, row in enumerate(rows, start=2):
         if row["review_disposition"] != "ADVANCE_TO_SEMANTIC_REVIEW_ONLY":
             raise ValueError(f"Unexpected review disposition at CSV row {index}")
@@ -83,7 +89,10 @@ def build_semantic_review_register(
     for index, source_row in enumerate(source_rows, start=2):
         key = (source_row["source"], source_row["actor_id"])
         if key in seen:
-            raise ValueError(f"Duplicate actor identity in semantic-review queue at row {index}: {key}")
+            raise ValueError(
+                "Duplicate actor identity in semantic-review queue "
+                f"at row {index}: {key}"
+            )
         seen.add(key)
         row = dict(source_row)
         for field, default in SEMANTIC_REVIEW_DEFAULTS.items():
@@ -92,7 +101,10 @@ def build_semantic_review_register(
 
     audit = audit_semantic_review_register(rows)
     if audit["status"] != "SEMANTIC_REVIEW_REGISTER_AUDITED":
-        raise RuntimeError(f"Generated semantic review register failed audit: {audit['blockers'][:5]}")
+        raise RuntimeError(
+            "Generated semantic review register failed audit: "
+            f"{audit['blockers'][:5]}"
+        )
     if audit["row_count"] != len(source_rows):
         raise RuntimeError("Semantic review register row count changed during generation")
     if audit["review_status_counts"]["NOT_REVIEWED"] != len(rows):
@@ -103,24 +115,50 @@ def build_semantic_review_register(
     summary: dict[str, Any] = {
         "schema_version": 1,
         "status": "UNREVIEWED_SEMANTIC_REVIEW_REGISTER_CREATED",
-        "input_queue": input_queue.relative_to(ROOT).as_posix()
-            if input_queue.is_relative_to(ROOT) else str(input_queue),
+        "input_queue": (
+            input_queue.relative_to(ROOT).as_posix()
+            if input_queue.is_relative_to(ROOT)
+            else str(input_queue)
+        ),
         "input_queue_sha256": input_hash,
         "actor_count": len(rows),
         "unique_actor_identity_count": audit["unique_actor_identity_count"],
         "review_status_counts": audit["review_status_counts"],
+        "valid_reviewed_complete_count": audit["valid_reviewed_complete_count"],
+        "review_completion_percent": audit["review_completion_percent"],
+        "semantic_identity_status_counts": audit["semantic_identity_status_counts"],
+        "semantic_role_counts": audit["semantic_role_counts"],
+        "source_authority_status_counts": audit["source_authority_status_counts"],
+        "geometry_scope_status_counts": audit["geometry_scope_status_counts"],
+        "dimension_evidence_status_counts": audit["dimension_evidence_status_counts"],
         "proxy_study_disposition_counts": audit["proxy_study_disposition_counts"],
+        "source_evidence_reference_count": audit["source_evidence_reference_count"],
+        "dimension_evidence_reference_count": audit["dimension_evidence_reference_count"],
+        "physical_boundary_confirmed_count": audit["physical_boundary_confirmed_count"],
         "all_rows_initially_unreviewed": True,
         "all_semantic_fields_initialized_conservatively": True,
         "no_semantic_identity_or_role_inferred": True,
         "collision_qualified_actor_count": 0,
         "mujoco_collision_enabled_actor_count": 0,
         "safety_invariants": [
-            "Names, node paths and mesh labels are identifiers only; they do not establish semantic identity or physical authority.",
+            (
+                "Names, node paths and mesh labels are identifiers only; "
+                "they do not establish semantic identity or physical authority."
+            ),
             "The register is a human-review worksheet. Empty evidence references are not evidence.",
-            "ELIGIBLE_FOR_SEPARATE_PROXY_STUDY is not collision qualification, a collision proxy, or permission to enable MuJoCo contacts.",
-            "Proxy-study eligibility requires reviewed semantic identity, a primary source and revision, a confirmed physical boundary, relevant interaction, and primary dimension evidence.",
-            "No mass, material, tolerance, vehicle dimension, contact parameter or installed physical part is inferred.",
+            (
+                "ELIGIBLE_FOR_SEPARATE_PROXY_STUDY is not collision qualification, "
+                "a collision proxy, or permission to enable MuJoCo contacts."
+            ),
+            (
+                "Proxy-study eligibility requires reviewed semantic identity, a primary "
+                "source and revision, a confirmed physical boundary, relevant interaction, "
+                "and primary dimension evidence."
+            ),
+            (
+                "No mass, material, tolerance, vehicle dimension, contact parameter "
+                "or installed physical part is inferred."
+            ),
         ],
     }
     if output_dir is not None:
@@ -131,17 +169,29 @@ def build_semantic_review_register(
         if register_path.exists() and not overwrite:
             raise FileExistsError(
                 f"Refusing to overwrite an existing semantic-review register: {register_path}. "
-                "Validate and edit the existing register, or pass --force-recreate only to discard it intentionally."
+                "Validate and edit the existing register, or pass --force-recreate "
+                "only to discard it intentionally."
             )
         output_headers = list(headers) + SEMANTIC_REVIEW_FIELDS
         with register_path.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=output_headers, lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
-        summary["register_csv_path"] = register_path.relative_to(ROOT).as_posix() if register_path.is_relative_to(ROOT) else str(register_path)
+        summary["register_csv_path"] = (
+            register_path.relative_to(ROOT).as_posix()
+            if register_path.is_relative_to(ROOT)
+            else str(register_path)
+        )
         summary["register_csv_sha256"] = sha256(register_path)
-        summary["summary_json_path"] = summary_path.relative_to(ROOT).as_posix() if summary_path.is_relative_to(ROOT) else str(summary_path)
-        summary_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        summary["summary_json_path"] = (
+            summary_path.relative_to(ROOT).as_posix()
+            if summary_path.is_relative_to(ROOT)
+            else str(summary_path)
+        )
+        summary_path.write_text(
+            json.dumps(summary, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
     return summary
 
 
@@ -156,7 +206,11 @@ def validate_semantic_review_register_file(path: Path) -> dict[str, Any]:
     if missing:
         raise ValueError(f"Register misses required columns: {missing}")
     result = audit_semantic_review_register(rows)
-    result["register_csv_path"] = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
+    result["register_csv_path"] = (
+        path.relative_to(ROOT).as_posix()
+        if path.is_relative_to(ROOT)
+        else str(path)
+    )
     result["register_csv_sha256"] = sha256(path)
     return result
 
@@ -176,7 +230,10 @@ def main() -> None:
         result = validate_semantic_review_register_file(args.validate_register)
         if args.audit_output:
             args.audit_output.parent.mkdir(parents=True, exist_ok=True)
-            args.audit_output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            args.audit_output.write_text(
+                json.dumps(result, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
     else:
         result = build_semantic_review_register(
             args.input_queue, args.output_dir, overwrite=args.force_recreate
